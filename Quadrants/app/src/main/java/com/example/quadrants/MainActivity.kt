@@ -31,14 +31,9 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Quadrant(title:String, message:String,modifier: Modifier = Modifier) {
-    Text(
-        text=title,
-    )
-    Text(
-        text=message,
-    )
-
+fun Quadrant(title: String, message: String) {
+    Text(text = title)
+    Text(text = message)
 }
 
 
