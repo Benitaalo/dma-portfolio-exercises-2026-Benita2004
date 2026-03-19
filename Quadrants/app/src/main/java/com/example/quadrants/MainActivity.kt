@@ -23,7 +23,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    //MainPage()
+                    QuadrantsScreen()
                 }
             }
         }
@@ -47,6 +47,10 @@ fun Quadrant(title:String, message:String,modifier: Modifier = Modifier) {
 @Composable
 fun QuadrantsPreview() {
     QuadrantsTheme {
-        Quadrant(title="title", message = "message")
+        Quadrant(
+            title = "Title",
+            message ="Description"
+        )
     }
+
 }
