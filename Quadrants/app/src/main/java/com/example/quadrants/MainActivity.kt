@@ -17,12 +17,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.quadrants.ui.theme.QuadrantsTheme
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
+
 
 // Main entry point of the app
 class MainActivity : ComponentActivity() {
@@ -30,7 +31,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // setContent is used to define the UI using Jetpack Compose
+        // setContent is where we build the UI using  Compose instead of XML
         setContent {
 
             // Applying the app theme to ensure consistent styling
@@ -49,7 +50,6 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-// This composable builds the full screen layout (2x2 grid)
 @Composable
 fun QuadrantsScreen() {
 
@@ -59,22 +59,22 @@ fun QuadrantsScreen() {
         // First row (top half of screen)
         Row(
             modifier = Modifier
-                .weight(1f) // takes half of the screen height
+                .weight(1f)
                 .fillMaxWidth()
         ) {
 
-            // First quadrant (top-left)
+            // First quadrant (top-left) shows Angola
             Quadrant(
-                title = stringResource(R.string.first_title), // pulls text from strings.xml
-                message = stringResource(R.string.first_description),
+                title = "Angola",
+                imageRes = R.drawable.angola,
                 backgroundColor = Color(0xFFEADDFF),
-                modifier = Modifier.weight(1f) // takes half of row width
+                modifier = Modifier.weight(1f)
             )
 
-            // Second quadrant (top-right)
+            // Second quadrant (top-right) shows Nigeria
             Quadrant(
-                title = stringResource(R.string.second_title),
-                message = stringResource(R.string.second_description),
+                title = "Nigeria",
+                imageRes = R.drawable.nigeria,
                 backgroundColor = Color(0xFFD0BCFF),
                 modifier = Modifier.weight(1f)
             )
@@ -87,18 +87,18 @@ fun QuadrantsScreen() {
                 .fillMaxWidth()
         ) {
 
-            // Third quadrant (bottom-left)
+            // Third quadrant (bottom-left) shows South Africa
             Quadrant(
-                title = stringResource(R.string.third_title),
-                message = stringResource(R.string.third_description),
+                title = "South Africa",
+                imageRes = R.drawable.south_africa,
                 backgroundColor = Color(0xFFB69DF8),
                 modifier = Modifier.weight(1f)
             )
 
-            // Fourth quadrant (bottom-right)
+            // Fourth quadrant (bottom-right) shows Eritrea
             Quadrant(
-                title = stringResource(R.string.fourth_title),
-                message = stringResource(R.string.fourth_description),
+                title = "Eritrea",
+                imageRes = R.drawable.eritrea,
                 backgroundColor = Color(0xFFF6EDFF),
                 modifier = Modifier.weight(1f)
             )
@@ -106,36 +106,38 @@ fun QuadrantsScreen() {
     }
 }
 
-// Reusable composable that represents a single quadrant box
+
+
+// Reusable composable that represents one flag quadrant
 @Composable
 fun Quadrant(
     title: String,
-    message: String,
+    imageRes: Int,
     backgroundColor: Color,
     modifier: Modifier = Modifier
 ) {
 
-    // Column used to stack title and message vertically
+    // Column stacks the flag image above the country name
     Column(
         modifier = modifier
-            .fillMaxSize() // fills its allocated space
-            .background(backgroundColor) // sets background colour for each quadrant
-            .padding(16.dp), // adds spacing inside the box
-        verticalArrangement = Arrangement.Center, // centres content vertically
-        horizontalAlignment = Alignment.CenterHorizontally // centres content horizontally
+            .fillMaxSize()
+            .background(backgroundColor)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-        // Title text (bold for emphasis)
-        Text(
-            text = title,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(bottom = 16.dp) // space between title and description
+        // Display the flag from drawable resources
+        Image(
+            painter = painterResource(id = imageRes),
+            contentDescription = title,
+            modifier = Modifier.padding(bottom = 12.dp)
         )
 
-        // Description text (justified for better readability)
+        // Display the country name below the flag
         Text(
-            text = message,
-            textAlign = TextAlign.Justify
+            text = title,
+            fontWeight = FontWeight.Bold
         )
     }
 }
