@@ -42,22 +42,22 @@ val Typography = Typography(
     displayLarge = TextStyle(
         fontFamily = PatrickHand,
         fontWeight = FontWeight.Normal,
-        fontSize = 36.sp
+        fontSize = 42.sp
     ),
     displayMedium = TextStyle(
-        fontFamily = Montserrat,
+        fontFamily = PatrickHand,
         fontWeight = FontWeight.Bold,
-        fontSize = 20.sp
+        fontSize = 34.sp
     ),
     labelSmall = TextStyle(
-        fontFamily = Montserrat,
+        fontFamily = PatrickHand,
         fontWeight = FontWeight.Bold,
         fontSize = 14.sp
     ),
     bodyLarge = TextStyle(
-        fontFamily = Montserrat,
+        fontFamily = PatrickHand,
         fontWeight = FontWeight.Normal,
-        fontSize = 14.sp
+        fontSize = 18.sp
     )
 )
 
