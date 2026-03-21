@@ -34,10 +34,8 @@ import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.safeDrawing
 import android.widget.Toast
 import androidx.compose.foundation.clickable
-import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.window.Dialog
-import androidx.compose.foundation.shape.RoundedCornerShape
+
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -58,23 +56,31 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun AffirmationsApp() {
-        val layoutDirection = LocalLayoutDirection.current
+    val layoutDirection = LocalLayoutDirection.current
+    val context = LocalContext.current
 
-        Surface(
-            modifier = Modifier
-                .fillMaxSize()
-                .statusBarsPadding()
-                .padding(
-                    start = WindowInsets.safeDrawing.asPaddingValues()
-                        .calculateStartPadding(layoutDirection),
-                    end = WindowInsets.safeDrawing.asPaddingValues()
-                        .calculateEndPadding(layoutDirection),
-                ),
-        ) {
-            AffirmationList(
-                affirmationList = Datasource().loadAffirmations()
-            )
-        }
+    Surface(
+        modifier = Modifier
+            .fillMaxSize()
+            .statusBarsPadding()
+            .padding(
+                start = WindowInsets.safeDrawing.asPaddingValues()
+                    .calculateStartPadding(layoutDirection),
+                end = WindowInsets.safeDrawing.asPaddingValues()
+                    .calculateEndPadding(layoutDirection),
+            ),
+    ) {
+        AffirmationList(
+            affirmationList = Datasource().loadAffirmations(),
+            onAffirmationClick = { affirmation ->
+                Toast.makeText(
+                    context,
+                    context.getString(affirmation.stringResourceId),
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        )
+    }
 }
 
 
@@ -106,12 +112,17 @@ fun AffirmationCard(
 }
 
 @Composable
-fun AffirmationList(affirmationList: List<Affirmation>, modifier: Modifier = Modifier) {
+fun AffirmationList(
+    affirmationList: List<Affirmation>,
+    modifier: Modifier = Modifier,
+    onAffirmationClick: (Affirmation) -> Unit = {}
+) {
     LazyColumn(modifier = modifier) {
         items(affirmationList) { affirmation ->
             AffirmationCard(
                 affirmation = affirmation,
-                modifier = Modifier.padding(8.dp)
+                modifier = Modifier.padding(8.dp),
+                onClick = { onAffirmationClick(affirmation) }
             )
         }
     }
