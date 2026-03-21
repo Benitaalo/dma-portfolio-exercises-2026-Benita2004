@@ -35,6 +35,12 @@ import androidx.compose.foundation.layout.safeDrawing
 import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.window.Dialog
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 
 class MainActivity : ComponentActivity() {
@@ -58,6 +64,12 @@ class MainActivity : ComponentActivity() {
 fun AffirmationsApp() {
     val layoutDirection = LocalLayoutDirection.current
     val context = LocalContext.current
+    var selectedAffirmation by rememberSaveable { mutableStateOf<Int?>(null) }
+
+    val affirmations = Datasource().loadAffirmations()
+    val currentAffirmation = affirmations.find {
+        it.stringResourceId == selectedAffirmation
+    }
 
     Surface(
         modifier = Modifier
@@ -68,11 +80,13 @@ fun AffirmationsApp() {
                     .calculateStartPadding(layoutDirection),
                 end = WindowInsets.safeDrawing.asPaddingValues()
                     .calculateEndPadding(layoutDirection),
-            ),
+            )
     ) {
         AffirmationList(
-            affirmationList = Datasource().loadAffirmations(),
+            affirmationList = affirmations,
             onAffirmationClick = { affirmation ->
+                selectedAffirmation = affirmation.stringResourceId
+
                 Toast.makeText(
                     context,
                     context.getString(affirmation.stringResourceId),
@@ -80,7 +94,13 @@ fun AffirmationsApp() {
                 ).show()
             }
         )
-    }
+        if (currentAffirmation != null) {
+            AffirmationDialog(
+                affirmation = currentAffirmation,
+                onDismiss = { selectedAffirmation = null }
+            )
+        }
+     }
 }
 
 
@@ -127,6 +147,35 @@ fun AffirmationList(
         }
     }
 }
+
+@Composable
+fun AffirmationDialog(
+    affirmation: Affirmation,
+    onDismiss: () -> Unit
+) {
+    Dialog(onDismissRequest = onDismiss) {
+        Card(
+            shape = RoundedCornerShape(16.dp)
+        ) {
+            Column {
+                Image(
+                    painter = painterResource(affirmation.imageResourceId),
+                    contentDescription = stringResource(affirmation.stringResourceId),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(194.dp),
+                    contentScale = ContentScale.Crop
+                )
+                Text(
+                    text = stringResource(affirmation.stringResourceId),
+                    modifier = Modifier.padding(16.dp),
+                    style = MaterialTheme.typography.headlineSmall
+                )
+            }
+        }
+    }
+}
+
 
 @Preview(showBackground = true,
     showSystemUi = true,
