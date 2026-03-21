@@ -44,8 +44,9 @@ class MainActivity : ComponentActivity() {
 fun AffirmationsApp() {
 }
 
+
 @Composable
-fun AffirmationCard(affirmation : Affirmation, modifier: Modifier = Modifier) {
+fun AffirmationCard(affirmation: Affirmation, modifier: Modifier = Modifier) {
     Card(modifier = modifier) {
         Column {
             Image(
@@ -61,11 +62,8 @@ fun AffirmationCard(affirmation : Affirmation, modifier: Modifier = Modifier) {
                 modifier = Modifier.padding(16.dp),
                 style = MaterialTheme.typography.headlineSmall
             )
-
         }
-
     }
-
 }
 
 
@@ -76,5 +74,15 @@ fun AffirmationCard(affirmation : Affirmation, modifier: Modifier = Modifier) {
 fun AffirmationsPreview() {
     AffirmationsTheme {
         AffirmationsApp()
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun AffirmationCardPreview() {
+    AffirmationsTheme {
+        AffirmationCard(
+            Affirmation(R.string.affirmation1, R.drawable.image1)
+        )
     }
 }
