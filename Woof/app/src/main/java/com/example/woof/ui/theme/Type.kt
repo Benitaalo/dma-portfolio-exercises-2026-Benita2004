@@ -34,9 +34,13 @@ val Montserrat = FontFamily(
     Font(R.font.montserrat_regular),
     Font(R.font.montserrat_bold, FontWeight.Bold)
 )
+
+val PatrickHand = FontFamily(
+    Font(R.font.patrick_hand_regular)
+)
 val Typography = Typography(
     displayLarge = TextStyle(
-        fontFamily = AbrilFatface,
+        fontFamily = PatrickHand,
         fontWeight = FontWeight.Normal,
         fontSize = 36.sp
     ),
