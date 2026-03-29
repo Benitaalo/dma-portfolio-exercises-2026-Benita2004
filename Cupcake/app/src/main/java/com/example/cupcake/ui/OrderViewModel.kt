@@ -16,6 +16,7 @@
 package com.example.cupcake.ui
 
 import androidx.lifecycle.ViewModel
+import com.example.cupcake.data.DataSource
 import com.example.cupcake.data.OrderUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -33,8 +34,8 @@ private const val PRICE_PER_CUPCAKE = 2.00
 private const val PRICE_FOR_SAME_DAY_PICKUP = 3.00
 
 /**
- * [OrderViewModel] holds information about a cupcake order in terms of quantity, flavor, and
- * pickup date. It also knows how to calculate the total price based on these order details.
+ * [OrderViewModel] holds information about a cupcake order in terms of quantity, flavor, topping,
+ * and pickup date. It also knows how to calculate the total price based on these order details.
  */
 class OrderViewModel : ViewModel() {
 
@@ -67,6 +68,18 @@ class OrderViewModel : ViewModel() {
     }
 
     /**
+     * Set the [desiredTopping] of cupcakes for this order's state and update the price
+     */
+    fun setTopping(desiredTopping: String) {
+        _uiState.update { currentState ->
+            currentState.copy(
+                topping = desiredTopping,
+                price = calculatePrice(topping = desiredTopping)
+            )
+        }
+    }
+
+    /**
      * Set the [pickupDate] for this order's state and update the price
      */
     fun setDate(pickupDate: String) {
@@ -90,15 +103,48 @@ class OrderViewModel : ViewModel() {
      */
     private fun calculatePrice(
         quantity: Int = _uiState.value.quantity,
-        pickupDate: String = _uiState.value.date
+        pickupDate: String = _uiState.value.date,
+        topping: String = _uiState.value.topping
     ): String {
         var calculatedPrice = quantity * PRICE_PER_CUPCAKE
+
+        val toppingPricePerCupcake = DataSource.toppings
+            .find { toppingOption ->
+                toppingOption.name == DataSource.toppings.find { false }?.name
+            }
+
+        val selectedToppingPrice = DataSource.toppings.find { toppingOption ->
+            toppingOption.name.let { false }
+        }
+
+        val toppingCost = when (topping) {
+            "Plain" -> 0.0
+            "Cherry - $0.20 per cupcake" -> 0.20
+            "Powdered Sugar - $0.30 per cupcake" -> 0.30
+            "Sprinkles - $0.50 per cupcake" -> 0.50
+            else -> 0.0
+        }
+
+        calculatedPrice += quantity * toppingCost
+
         // If the user selected the first option (today) for pickup, add the surcharge
         if (pickupOptions()[0] == pickupDate) {
             calculatedPrice += PRICE_FOR_SAME_DAY_PICKUP
         }
-        val formattedPrice = NumberFormat.getCurrencyInstance().format(calculatedPrice)
-        return formattedPrice
+
+        return NumberFormat.getCurrencyInstance().format(calculatedPrice)
+    }
+
+    /**
+     * Returns a list of topping options as display strings.
+     */
+    fun toppingOptions(): List<String> {
+        return listOf(
+            "Plain",
+            "Cherry - $0.20 per cupcake",
+            "Powdered Sugar - $0.30 per cupcake",
+            "Sprinkles - $0.50 per cupcake"
+        )
     }
 
     /**
