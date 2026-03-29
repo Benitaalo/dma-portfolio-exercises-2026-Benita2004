@@ -17,13 +17,26 @@ package com.example.cupcake.data
 
 import com.example.cupcake.R
 
+data class ToppingOption(
+    val name: Int,
+    val pricePerCupcake: Double
+)
+
 object DataSource {
+
     val flavors = listOf(
         R.string.vanilla,
         R.string.chocolate,
         R.string.red_velvet,
         R.string.salted_caramel,
         R.string.coffee
+    )
+
+    val toppings = listOf(
+        ToppingOption(R.string.plain, 0.0),
+        ToppingOption(R.string.cherry, 0.20),
+        ToppingOption(R.string.powdered_sugar, 0.30),
+        ToppingOption(R.string.sprinkles, 0.50)
     )
 
     val quantityOptions = listOf(

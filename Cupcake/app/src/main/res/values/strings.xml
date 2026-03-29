@@ -20,11 +20,16 @@
     <string name="six_cupcakes">Six Cupcakes</string>
     <string name="twelve_cupcakes">Twelve Cupcakes</string>
     <string name="choose_flavor">Choose Flavor</string>
+    <string name="choose_topping">Choose Topping</string>
     <string name="vanilla">Vanilla</string>
     <string name="chocolate">Chocolate</string>
     <string name="red_velvet">Red Velvet</string>
     <string name="salted_caramel">Salted Caramel</string>
     <string name="coffee">Coffee</string>
+    <string name="plain">Plain</string>
+    <string name="cherry">Cherry - $0.20 per cupcake</string>
+    <string name="powdered_sugar">Powdered Sugar - $0.30 per cupcake</string>
+    <string name="sprinkles">Sprinkles - $0.50 per cupcake</string>
     <string name="special_flavor">Special Flavor</string>
     <string name="cancel">Cancel</string>
     <string name="next">Next</string>
@@ -33,6 +38,7 @@
     <string name="send">Send Order to Another App</string>
     <string name="quantity">Quantity</string>
     <string name="flavor">Flavor</string>
+    <string name="topping">Topping</string>
     <string name="pickup_date">Pickup date</string>
     <string name="subtotal_price">Subtotal %s</string>
     <string name="total_price">Total %s</string>
