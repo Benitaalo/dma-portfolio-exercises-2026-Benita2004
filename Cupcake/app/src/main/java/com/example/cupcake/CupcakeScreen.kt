@@ -34,6 +34,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.example.cupcake.ui.OrderViewModel
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.compose.foundation.layout.padding
 
 
 enum class CupcakeScreen (){
@@ -73,21 +76,28 @@ fun CupcakeAppBar(
     )
 }
 
-@Composable
-fun CupcakeApp(
-    viewModel: OrderViewModel = viewModel(),
-    navController: NavHostController = rememberNavController()
-) {
+    @Composable
+    fun CupcakeApp(
+        viewModel: OrderViewModel = viewModel(),
+        navController: NavHostController = rememberNavController()
+    ) {
 
-    Scaffold(
-        topBar = {
-            CupcakeAppBar(
-                canNavigateBack = false,
-                navigateUp = { /* TODO: implement back navigation */ }
-            )
+        Scaffold(
+            topBar = {
+                CupcakeAppBar(
+                    canNavigateBack = false,
+                    navigateUp = { /* TODO: implement back navigation */ }
+                )
+            }
+        ) { innerPadding ->
+            val uiState by viewModel.uiState.collectAsState()
+
+            NavHost(
+                navController = navController,
+                startDestination = CupcakeScreen.Start.name,
+                modifier = Modifier.padding(innerPadding)
+            ) {
+
+            }
         }
-    ) { innerPadding ->
-        val uiState by viewModel.uiState.collectAsState()
-
     }
-}
