@@ -42,6 +42,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.res.dimensionResource
 import com.example.cupcake.data.DataSource
 import com.example.cupcake.ui.StartOrderScreen
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.foundation.layout.fillMaxHeight
+import com.example.cupcake.ui.SelectOptionScreen
 
 
 enum class CupcakeScreen (){
@@ -110,6 +113,15 @@ fun CupcakeAppBar(
                             .padding(dimensionResource(R.dimen.padding_medium))
                     )
 
+                }
+
+                composable(route = CupcakeScreen.Flavor.name) {
+                    val context = LocalContext.current
+                    SelectOptionScreen(
+                        subtotal = uiState.price,
+                        options = DataSource.flavors.map { id -> context.resources.getString(id) },
+                        modifier = Modifier.fillMaxHeight()
+                    )
                 }
             }
         }
