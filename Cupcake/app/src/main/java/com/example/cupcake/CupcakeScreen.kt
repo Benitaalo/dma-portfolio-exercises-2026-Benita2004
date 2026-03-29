@@ -1,5 +1,22 @@
+/*
+ * Copyright (C) 2023 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.example.cupcake
 
+import android.content.Context
+import android.content.Intent
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -71,18 +88,17 @@ fun CupcakeApp(
 ) {
 
     val uiState by viewModel.uiState.collectAsState()
-    val context = LocalContext.current
 
     fun cancelOrderAndNavigateToStart() {
         viewModel.resetOrder()
-        navController.popBackStack(CupcakeScreen.Start.name, false)
+        navController.popBackStack(CupcakeScreen.Start.name, inclusive = false)
     }
 
     Scaffold(
         topBar = {
             CupcakeAppBar(
-                canNavigateBack = navController.previousBackStackEntry != null,
-                navigateUp = { navController.navigateUp() }
+                canNavigateBack = false,
+                navigateUp = { /* TODO: implement back navigation */ }
             )
         }
     ) { innerPadding ->
@@ -107,30 +123,22 @@ fun CupcakeApp(
             }
 
             composable(route = CupcakeScreen.Flavor.name) {
-
                 SelectOptionScreen(
                     subtotal = uiState.price,
-                    onNextButtonClicked = {
-                        navController.navigate(CupcakeScreen.Pickup.name)
-                    },
+                    onNextButtonClicked = { navController.navigate(CupcakeScreen.Pickup.name) },
                     onCancelButtonClicked = {
                         cancelOrderAndNavigateToStart()
                     },
-                    options = DataSource.flavors.map { id ->
-                        context.resources.getString(id)
-                    },
+                    options = DataSource.flavors.map { id -> stringResource(id) },
                     onSelectionChanged = { viewModel.setFlavor(it) },
                     modifier = Modifier.fillMaxHeight()
                 )
             }
 
             composable(route = CupcakeScreen.Pickup.name) {
-
                 SelectOptionScreen(
                     subtotal = uiState.price,
-                    onNextButtonClicked = {
-                        navController.navigate(CupcakeScreen.Summary.name)
-                    },
+                    onNextButtonClicked = { navController.navigate(CupcakeScreen.Summary.name) },
                     onCancelButtonClicked = {
                         cancelOrderAndNavigateToStart()
                     },
@@ -141,6 +149,7 @@ fun CupcakeApp(
             }
 
             composable(route = CupcakeScreen.Summary.name) {
+                val context = LocalContext.current
 
                 OrderSummaryScreen(
                     orderUiState = uiState,
@@ -148,11 +157,26 @@ fun CupcakeApp(
                         cancelOrderAndNavigateToStart()
                     },
                     onSendButtonClicked = { subject: String, summary: String ->
-                        /* Send email later */
+                        shareOrder(context, subject = subject, summary = summary)
                     },
                     modifier = Modifier.fillMaxHeight()
                 )
             }
         }
     }
+}
+
+private fun shareOrder(context: Context, subject: String, summary: String) {
+    val intent = Intent(Intent.ACTION_SEND).apply {
+        type = "text/plain"
+        putExtra(Intent.EXTRA_SUBJECT, subject)
+        putExtra(Intent.EXTRA_TEXT, summary)
+    }
+
+    context.startActivity(
+        Intent.createChooser(
+            intent,
+            context.getString(R.string.new_cupcake_order)
+        )
+    )
 }
