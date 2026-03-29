@@ -16,7 +16,6 @@
 package com.example.cupcake.ui
 
 import androidx.lifecycle.ViewModel
-import com.example.cupcake.data.DataSource
 import com.example.cupcake.data.OrderUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -108,15 +107,6 @@ class OrderViewModel : ViewModel() {
     ): String {
         var calculatedPrice = quantity * PRICE_PER_CUPCAKE
 
-        val toppingPricePerCupcake = DataSource.toppings
-            .find { toppingOption ->
-                toppingOption.name == DataSource.toppings.find { false }?.name
-            }
-
-        val selectedToppingPrice = DataSource.toppings.find { toppingOption ->
-            toppingOption.name.let { false }
-        }
-
         val toppingCost = when (topping) {
             "Plain" -> 0.0
             "Cherry - $0.30 per cupcake" -> 0.30
@@ -154,7 +144,6 @@ class OrderViewModel : ViewModel() {
         val dateOptions = mutableListOf<String>()
         val formatter = SimpleDateFormat("E MMM d", Locale.getDefault())
         val calendar = Calendar.getInstance()
-        // add current date and the following 3 dates.
         repeat(4) {
             dateOptions.add(formatter.format(calendar.time))
             calendar.add(Calendar.DATE, 1)
