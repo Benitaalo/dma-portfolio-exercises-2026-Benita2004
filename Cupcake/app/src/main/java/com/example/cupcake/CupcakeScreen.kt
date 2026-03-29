@@ -53,7 +53,6 @@ import com.example.cupcake.ui.StartOrderScreen
 enum class CupcakeScreen(@StringRes val title: Int) {
     Start(title = R.string.app_name),
     Flavor(title = R.string.choose_flavor),
-
     Topping(title = R.string.choose_topping),
     Pickup(title = R.string.choose_pickup_date),
     Summary(title = R.string.order_summary)
@@ -134,12 +133,25 @@ fun CupcakeApp(
             composable(route = CupcakeScreen.Flavor.name) {
                 SelectOptionScreen(
                     subtotal = uiState.price,
-                    onNextButtonClicked = { navController.navigate(CupcakeScreen.Pickup.name) },
+                    onNextButtonClicked = { navController.navigate(CupcakeScreen.Topping.name) },
                     onCancelButtonClicked = {
                         cancelOrderAndNavigateToStart()
                     },
                     options = DataSource.flavors.map { id -> stringResource(id) },
                     onSelectionChanged = { viewModel.setFlavor(it) },
+                    modifier = Modifier.fillMaxHeight()
+                )
+            }
+
+            composable(route = CupcakeScreen.Topping.name) {
+                SelectOptionScreen(
+                    subtotal = uiState.price,
+                    onNextButtonClicked = { navController.navigate(CupcakeScreen.Pickup.name) },
+                    onCancelButtonClicked = {
+                        cancelOrderAndNavigateToStart()
+                    },
+                    options = viewModel.toppingOptions(),
+                    onSelectionChanged = { viewModel.setTopping(it) },
                     modifier = Modifier.fillMaxHeight()
                 )
             }
