@@ -119,9 +119,9 @@ class OrderViewModel : ViewModel() {
 
         val toppingCost = when (topping) {
             "Plain" -> 0.0
-            "Cherry - $0.20 per cupcake" -> 0.20
-            "Powdered Sugar - $0.30 per cupcake" -> 0.30
-            "Sprinkles - $0.50 per cupcake" -> 0.50
+            "Cherry - $0.30 per cupcake" -> 0.30
+            "Powdered Sugar - $0.40 per cupcake" -> 0.40
+            "Sprinkles - $0.80 per cupcake" -> 0.80
             else -> 0.0
         }
 
@@ -141,9 +141,9 @@ class OrderViewModel : ViewModel() {
     fun toppingOptions(): List<String> {
         return listOf(
             "Plain",
-            "Cherry - $0.20 per cupcake",
-            "Powdered Sugar - $0.30 per cupcake",
-            "Sprinkles - $0.50 per cupcake"
+            "Cherry - $0.30 per cupcake",
+            "Powdered Sugar - $0.40 per cupcake",
+            "Sprinkles - $0.80 per cupcake"
         )
     }
 

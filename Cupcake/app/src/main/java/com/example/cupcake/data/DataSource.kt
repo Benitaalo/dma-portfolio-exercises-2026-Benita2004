@@ -34,9 +34,9 @@ object DataSource {
 
     val toppings = listOf(
         ToppingOption(R.string.plain, 0.0),
-        ToppingOption(R.string.cherry, 0.20),
-        ToppingOption(R.string.powdered_sugar, 0.30),
-        ToppingOption(R.string.sprinkles, 0.50)
+        ToppingOption(R.string.cherry, 0.30),
+        ToppingOption(R.string.powdered_sugar, 0.40),
+        ToppingOption(R.string.sprinkles, 0.80)
     )
 
     val quantityOptions = listOf(
