@@ -1,18 +1,3 @@
-/*
- * Copyright (C) 2023 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      https://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.example.cupcake
 
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -32,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -52,9 +38,6 @@ enum class CupcakeScreen() {
     Summary
 }
 
-/**
- * Composable that displays the topBar and displays back button if back navigation is possible.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CupcakeAppBar(
@@ -87,15 +70,22 @@ fun CupcakeApp(
     navController: NavHostController = rememberNavController()
 ) {
 
+    val uiState by viewModel.uiState.collectAsState()
+    val context = LocalContext.current
+
+    fun cancelOrderAndNavigateToStart() {
+        viewModel.resetOrder()
+        navController.popBackStack(CupcakeScreen.Start.name, false)
+    }
+
     Scaffold(
         topBar = {
             CupcakeAppBar(
-                canNavigateBack = false,
-                navigateUp = { /* TODO: implement back navigation */ }
+                canNavigateBack = navController.previousBackStackEntry != null,
+                navigateUp = { navController.navigateUp() }
             )
         }
     ) { innerPadding ->
-        val uiState by viewModel.uiState.collectAsState()
 
         NavHost(
             navController = navController,
@@ -106,8 +96,8 @@ fun CupcakeApp(
             composable(route = CupcakeScreen.Start.name) {
                 StartOrderScreen(
                     quantityOptions = DataSource.quantityOptions,
-                    onNextButtonClicked = { quantity ->
-                        viewModel.setQuantity(quantity)
+                    onNextButtonClicked = {
+                        viewModel.setQuantity(it)
                         navController.navigate(CupcakeScreen.Flavor.name)
                     },
                     modifier = Modifier
@@ -117,17 +107,33 @@ fun CupcakeApp(
             }
 
             composable(route = CupcakeScreen.Flavor.name) {
+
                 SelectOptionScreen(
                     subtotal = uiState.price,
-                    options = DataSource.flavors.map { id -> stringResource(id) },
+                    onNextButtonClicked = {
+                        navController.navigate(CupcakeScreen.Pickup.name)
+                    },
+                    onCancelButtonClicked = {
+                        cancelOrderAndNavigateToStart()
+                    },
+                    options = DataSource.flavors.map { id ->
+                        context.resources.getString(id)
+                    },
                     onSelectionChanged = { viewModel.setFlavor(it) },
                     modifier = Modifier.fillMaxHeight()
                 )
             }
 
             composable(route = CupcakeScreen.Pickup.name) {
+
                 SelectOptionScreen(
                     subtotal = uiState.price,
+                    onNextButtonClicked = {
+                        navController.navigate(CupcakeScreen.Summary.name)
+                    },
+                    onCancelButtonClicked = {
+                        cancelOrderAndNavigateToStart()
+                    },
                     options = uiState.pickupOptions,
                     onSelectionChanged = { viewModel.setDate(it) },
                     modifier = Modifier.fillMaxHeight()
@@ -135,12 +141,13 @@ fun CupcakeApp(
             }
 
             composable(route = CupcakeScreen.Summary.name) {
+
                 OrderSummaryScreen(
                     orderUiState = uiState,
                     onCancelButtonClicked = {
-                        navController.popBackStack(CupcakeScreen.Start.name, false)
+                        cancelOrderAndNavigateToStart()
                     },
-                    onSendButtonClicked = { subject, summary ->
+                    onSendButtonClicked = { subject: String, summary: String ->
                         /* Send email later */
                     },
                     modifier = Modifier.fillMaxHeight()
