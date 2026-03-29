@@ -137,6 +137,12 @@ fun CupcakeApp(
             composable(route = CupcakeScreen.Summary.name) {
                 OrderSummaryScreen(
                     orderUiState = uiState,
+                    onCancelButtonClicked = {
+                        navController.popBackStack(CupcakeScreen.Start.name, false)
+                    },
+                    onSendButtonClicked = { subject, summary ->
+                        /* Send email later */
+                    },
                     modifier = Modifier.fillMaxHeight()
                 )
             }
