@@ -37,6 +37,11 @@ import com.example.cupcake.ui.OrderViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.compose.foundation.layout.padding
+import androidx.navigation.compose.composable
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.res.dimensionResource
+import com.example.cupcake.data.DataSource
+import com.example.cupcake.ui.StartOrderScreen
 
 
 enum class CupcakeScreen (){
@@ -97,7 +102,15 @@ fun CupcakeAppBar(
                 startDestination = CupcakeScreen.Start.name,
                 modifier = Modifier.padding(innerPadding)
             ) {
+                composable(route = CupcakeScreen.Start.name) {
+                    StartOrderScreen(
+                        quantityOptions = DataSource.quantityOptions,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(dimensionResource(R.dimen.padding_medium))
+                    )
 
+                }
             }
         }
     }
