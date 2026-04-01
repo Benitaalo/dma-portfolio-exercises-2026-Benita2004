@@ -35,7 +35,7 @@ the /images folder in the top-level repo.\
 
 |     **First Part ${\color{green}-- completed}$**     |     **Extension ${\color{green}-- completed}$**      |
 |:-----------------------------------------------:|:-----------------------------------------------:|
-| ![affirmation part 1](./images/my affirmation lightextension.png) | ![affirmation part 2](./images/my affirmation darkextension.png) |
+| ![affirmation part 1](./images/myaffirmationlightextension.png) | ![affirmation part 2](./images/myaffirmationdarkextension.png) |
 
 
 ---
