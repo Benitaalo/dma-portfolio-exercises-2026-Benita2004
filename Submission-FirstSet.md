@@ -50,7 +50,6 @@ the /images folder in the top-level repo.\
 
 |    **Extension 1 ${\color{green}-- completed}$**    |    **Extension 2 ${\color{green}-- completed}$**     | **Extension 3 ${\color{green}-- completed}$**    |    **Extension 4 ${\color{green}-- completed}$**     | **Extension 5 ${\color{green}-- completed}$**     |
 |:---------------------------------------------:|:---------------------------------------------:|:---------------------------------------------:|:---------------------------------------------:| :---------------------------------------------:|
-| ![cupcake part 1 - 1](./images/myCupcakescreen1.png) | ![cupcake part 1 - 2](./images/myCupcakescreen2.png) | ![cupcake part 1 - 3](./images/myCupcakescreen5.png) | ![cupcake part 1 - 4](./images/myCupcakescreen6.png
-) | ![cupcake part 1 - 4](./images/myCupcakescreen7.png) |
+| ![cupcake part 1 - 1](./images/myCupcakescreen1.png) | ![cupcake part 1 - 2](./images/myCupcakescreen2.png) | ![cupcake part 1 - 3](./images/myCupcakescreen5.png) | ![cupcake part 1 - 4](./images/myCupcakescreen6.png) | ![cupcake part 1 - 4](./images/myCupcakescreen7.png) |
 
 ---
