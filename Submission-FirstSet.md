@@ -27,7 +27,7 @@ the /images folder in the top-level repo.\
 
 |    **Extension LIGHT ${\color{green}-- completed}$**    |    **Extension DARK ${\color{green}-- completed}$**     |
 |:---------------------------------------------:|:---------------------------------------------:|
-| ![woof part 1 - light](./images/my wooflightextension.png) | ![woof part 1 - dark](./images/my woofdarkextension.png) |
+| ![woof part 1 - light](./images/mywooflightextension.png) | ![woof part 1 - dark](./images/mywoofdarkextension.png) |
 
 ---
 
