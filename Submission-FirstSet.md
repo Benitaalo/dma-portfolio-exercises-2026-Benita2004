@@ -21,13 +21,13 @@ the /images folder in the top-level repo.\
 
 |    **First Part LIGHT ${\color{green}-- completed}$**    |    **First Part DARK ${\color{green}-- completed}$**     |
 |:---------------------------------------------:|:---------------------------------------------:|
-| ![woof part 1 - light](./images/my woof lighttheme.png) | ![woof part 1 - dark](./images/my woof darktheme.png) |
+| ![woof part 1 - light](./images/mywooflighttheme.png) | ![woof part 1 - dark](./images/mywoofdarktheme.png) |
 
 
 
 |    **Extension LIGHT ${\color{green}-- completed}$**    |    **Extension DARK ${\color{green}-- completed}$**     |
 |:---------------------------------------------:|:---------------------------------------------:|
-| ![woof part 1 - light](./images/my woof lightextension.png) | ![woof part 1 - dark](./images/my woof darkextension.png) |
+| ![woof part 1 - light](./images/my wooflightextension.png) | ![woof part 1 - dark](./images/my woofdarkextension.png) |
 
 ---
 
