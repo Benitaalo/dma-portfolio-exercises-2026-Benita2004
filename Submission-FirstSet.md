@@ -14,7 +14,7 @@ the /images folder in the top-level repo.\
 
 |   **First Part ${\color{green}-- completed}$**    |    **Extension ${\color{green}-- completed}$**    |
 |:--------------------------------------------:|:--------------------------------------------:|
-| ![quadrant part 1]<img src="./images/myQuadrant.png" width="400"/> | ![quadrant part 2]<img src="./images/myQuadrantextension.png" width="400"/> |
+| <img src="./images/myQuadrant.png" width="400"/> | <img src="./images/myQuadrantextension.png" width="400"/> |
 
 ---
 ### Woof ###
