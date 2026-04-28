@@ -15,6 +15,7 @@ import com.dma.studentapplication.ui.theme.StudentApplicationTheme
 import com.dma.studentapplication.ui.screens.TopicScreen
 import com.dma.studentapplication.viewmodel.QuizViewModel
 import com.dma.studentapplication.ui.screens.QuizScreen
+import com.dma.studentapplication.ui.screens.SummaryScreen
 
 class MainActivity : ComponentActivity() {
 
@@ -36,7 +37,12 @@ fun StudentApplication() {
     val viewModel = androidx.compose.runtime.remember {
         QuizViewModel()
     }
+
     val startQuiz = androidx.compose.runtime.remember {
+        androidx.compose.runtime.mutableStateOf(false)
+    }
+
+    val showSummary = androidx.compose.runtime.remember {
         androidx.compose.runtime.mutableStateOf(false)
     }
 
@@ -47,6 +53,17 @@ fun StudentApplication() {
             viewModel = viewModel,
             onTopicSelected = {
                 startQuiz.value = true
+                showSummary.value = false
+            }
+        )
+
+    } else if (showSummary.value) {
+
+        SummaryScreen(
+            viewModel = viewModel,
+            onRestart = {
+                startQuiz.value = false
+                showSummary.value = false
             }
         )
 
@@ -55,7 +72,7 @@ fun StudentApplication() {
         QuizScreen(
             viewModel = viewModel,
             onQuizFinished = {
-                // Summary screen will be added next
+                showSummary.value = true
             }
         )
     }
