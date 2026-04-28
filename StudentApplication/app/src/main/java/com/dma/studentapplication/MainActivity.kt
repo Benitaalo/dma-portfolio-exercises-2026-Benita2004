@@ -54,7 +54,7 @@ fun StudentApplication() {
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
-            Text("Quiz Screen Coming Next")
+            Text("Quiz Starting..")
         }
     }
 }
