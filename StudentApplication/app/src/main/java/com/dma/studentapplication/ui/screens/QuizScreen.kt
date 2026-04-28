@@ -8,7 +8,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.dma.studentapplication.viewmodel.QuizViewModel
+import com.dma.studentapplication.ui.theme.BebasFont
 
 @Composable
 fun QuizScreen(
@@ -18,7 +20,6 @@ fun QuizScreen(
 
     val state = viewModel.uiState.collectAsState().value
 
-    // If quiz is finished, go to next screen
     if (state.quizFinished) {
         onQuizFinished()
         return
@@ -30,18 +31,26 @@ fun QuizScreen(
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+        horizontalAlignment = Alignment.Start
     ) {
 
-        Text("Question ${state.currentQuestionIndex + 1}")
+        Text(
+            text = "Question ${state.currentQuestionIndex + 1}",
+            fontFamily = BebasFont,
+            fontSize = 20.sp
+        )
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        Text(currentQuestion.questionText)
+        Text(
+            text = currentQuestion.questionText.uppercase(),
+            fontFamily = BebasFont,
+            fontSize = 22.sp,
+            letterSpacing = 1.sp
+        )
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // Show answer options
         currentQuestion.options.forEachIndexed { index, option ->
 
             Button(
@@ -52,7 +61,7 @@ fun QuizScreen(
                     .fillMaxWidth()
                     .padding(vertical = 6.dp)
             ) {
-                Text(option)
+                Text("${index + 1}. $option")
             }
         }
     }
