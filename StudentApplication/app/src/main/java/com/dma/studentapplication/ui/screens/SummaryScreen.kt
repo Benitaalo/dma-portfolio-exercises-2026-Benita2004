@@ -13,15 +13,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.dma.studentapplication.viewmodel.QuizViewModel
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
-import com.dma.studentapplication.R
-
-val bebasFont = FontFamily(
-    Font(R.font.bebas_neue)
-)
+import com.dma.studentapplication.viewmodel.QuizViewModel
+import com.dma.studentapplication.ui.theme.BebasFont
 
 @Composable
 fun SummaryScreen(
@@ -38,15 +32,18 @@ fun SummaryScreen(
         verticalArrangement = Arrangement.Center
     ) {
         Text(
-            "QUIZ FINISHED!",
-            fontFamily = bebasFont,
+            text = "QUIZ FINISHED!",
+            fontFamily = BebasFont,
             fontSize = 28.sp,
             letterSpacing = 2.sp
         )
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        Text("You scored ${state.score} out of ${state.questions.size}")
+        Text(
+            text = "You scored ${state.score} out of ${state.questions.size}",
+            fontSize = 16.sp
+        )
 
         Spacer(modifier = Modifier.height(24.dp))
 
@@ -58,7 +55,7 @@ fun SummaryScreen(
         ) {
             Text(
                 text = "Restart Quiz",
-                fontFamily = bebasFont,
+                fontFamily = BebasFont,
                 fontSize = 18.sp,
                 letterSpacing = 1.sp
             )
