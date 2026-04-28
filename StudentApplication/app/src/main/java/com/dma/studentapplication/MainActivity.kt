@@ -33,8 +33,9 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun StudentApplication() {
 
-    val viewModel = QuizViewModel()
-
+    val viewModel = androidx.compose.runtime.remember {
+        QuizViewModel()
+    }
     val startQuiz = androidx.compose.runtime.remember {
         androidx.compose.runtime.mutableStateOf(false)
     }
