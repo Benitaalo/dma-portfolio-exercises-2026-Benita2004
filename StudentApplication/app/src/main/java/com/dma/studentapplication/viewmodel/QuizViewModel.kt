@@ -7,6 +7,7 @@ import com.dma.studentapplication.repository.QuizRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlin.text.compareTo
 
 data class QuizUiState(
     val topicName: String = "",
@@ -64,7 +65,7 @@ class QuizViewModel : ViewModel() {
             }
 
         val nextIndex = currentState.currentQuestionIndex + 1
-        val finished = nextIndex >= currentState.questions.size
+        val finished = nextIndex.compareTo(currentState.questions.size)
 
         _uiState.value = currentState.copy(
             score = newScore,
