@@ -57,23 +57,39 @@ class QuizViewModel : ViewModel() {
         val currentState = _uiState.value
         val currentQuestion = currentState.questions[currentState.currentQuestionIndex]
 
-        val newScore =
-            if (selectedAnswerIndex == currentQuestion.correctAnswerIndex) {
-                currentState.score + 1
-            } else {
-                currentState.score
-            }
+        /*
+         * Check if the selected answer matches the correct one
+         */
+        val isCorrect = selectedAnswerIndex == currentQuestion.correctAnswerIndex
 
+        /*
+         * Update score if correct
+         */
+        val newScore = if (isCorrect) {
+            currentState.score + 1
+        } else {
+            currentState.score
+        }
+
+        /*
+         * Move to next question
+         */
         val nextIndex = currentState.currentQuestionIndex + 1
-        val finished = nextIndex.compareTo(currentState.questions.size)
 
+        /*
+         * Check if quiz is finished (Boolean, not Int)
+         */
+        val finished = nextIndex >= currentState.questions.size
+
+        /*
+         * Update UI state
+         */
         _uiState.value = currentState.copy(
             score = newScore,
             currentQuestionIndex = if (finished) currentState.currentQuestionIndex else nextIndex,
             quizFinished = finished
         )
     }
-
     /*
      * This resets the quiz back to the initial state.
      * It will be used when the user presses Restart Quiz.
