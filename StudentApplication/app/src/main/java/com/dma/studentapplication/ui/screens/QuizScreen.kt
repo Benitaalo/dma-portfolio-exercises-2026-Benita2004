@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Divider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.collectAsState
@@ -38,8 +39,8 @@ fun QuizScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(Color(0xFFFFF7F1))
-            .padding(16.dp),
-        horizontalAlignment = Alignment.Start
+            .padding(top = 48.dp, start = 20.dp, end = 20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Column(
             modifier = Modifier
@@ -58,10 +59,15 @@ fun QuizScreen(
                 text = currentQuestion.questionText.uppercase(),
                 fontFamily = BebasFont,
                 fontSize = 22.sp,
-                letterSpacing = 1.sp
+                letterSpacing = 1.sp,
+                lineHeight = 30.sp
             )
 
-            Spacer(modifier = Modifier.height(18.dp))
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Divider(color = Color(0xFFD2C7B8))
+
+            Spacer(modifier = Modifier.height(10.dp))
 
             currentQuestion.options.forEachIndexed { index, option ->
                 val isSelected = selectedIndex == index
@@ -78,19 +84,26 @@ fun QuizScreen(
                     },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(48.dp)
-                        .padding(vertical = 3.dp),
+                        .height(42.dp),
                     shape = RoundedCornerShape(8.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = if (isSelected) Color(0xFF8A6500) else Color(0xFFEFE3CF),
                         contentColor = if (isSelected) Color.White else Color.Black
-                    )
+                    ),
+                    contentPadding = PaddingValues(horizontal = 14.dp)
                 ) {
-                    Text(
-                        text = "${'A' + index}. $option",
-                        fontSize = 14.sp
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.Start
+                    ) {
+                        Text(
+                            text = "${'A' + index}. $option",
+                            fontSize = 14.sp
+                        )
+                    }
                 }
+
+                Spacer(modifier = Modifier.height(8.dp))
             }
         }
     }

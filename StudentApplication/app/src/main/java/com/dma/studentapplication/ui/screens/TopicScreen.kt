@@ -14,8 +14,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.dma.studentapplication.viewmodel.QuizViewModel
 import com.dma.studentapplication.ui.theme.BebasFont
+import com.dma.studentapplication.viewmodel.QuizViewModel
 
 @Composable
 fun TopicScreen(
@@ -34,22 +34,25 @@ fun TopicScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp),
+            .padding(top = 48.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
         Text(
             text = "ANDROID TOPICS",
             fontFamily = BebasFont,
-            fontSize = 28.sp,
-            letterSpacing = 2.sp
+            fontSize = 36.sp,
+            letterSpacing = 2.5.sp,
+            color = Color(0xFF211A17)
         )
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(24.dp))
 
         LazyColumn(
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-            modifier = Modifier.fillMaxWidth()
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp)
         ) {
             items(topics) { (name, file) ->
 
@@ -60,18 +63,23 @@ fun TopicScreen(
                     },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(48.dp),
+                        .height(42.dp),
                     shape = RoundedCornerShape(10.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = Color(0xFF8A6500),
                         contentColor = Color.White
-                    )
+                    ),
+                    contentPadding = PaddingValues(horizontal = 16.dp)
                 ) {
-                    Text(
-                        text = name,
-                        fontFamily = BebasFont,
-                        fontSize = 16.sp
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.Start
+                    ) {
+                        Text(
+                            text = name,
+                            fontSize = 14.sp
+                        )
+                    }
                 }
             }
         }
