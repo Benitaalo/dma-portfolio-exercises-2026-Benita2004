@@ -7,7 +7,7 @@ import com.dma.studentapplication.repository.QuizRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlin.text.compareTo
+
 
 data class QuizUiState(
     val topicName: String = "",

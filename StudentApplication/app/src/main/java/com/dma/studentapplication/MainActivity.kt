@@ -12,6 +12,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.dma.studentapplication.ui.theme.StudentApplicationTheme
+import com.dma.studentapplication.ui.screens.TopicScreen
+import com.dma.studentapplication.viewmodel.QuizViewModel
 
 class MainActivity : ComponentActivity() {
 
@@ -26,18 +28,36 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+
 @Composable
 fun StudentApplication() {
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = "My Student Application"
+
+    val viewModel = QuizViewModel()
+
+    val startQuiz = androidx.compose.runtime.remember {
+        androidx.compose.runtime.mutableStateOf(false)
+    }
+
+    if (!startQuiz.value) {
+
+        TopicScreen(
+            context = androidx.compose.ui.platform.LocalContext.current,
+            viewModel = viewModel,
+            onTopicSelected = {
+                startQuiz.value = true
+            }
         )
+
+    } else {
+
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+        ) {
+            Text("Quiz Screen Coming Next")
+        }
     }
 }
-
 
 @Preview(showBackground = true,
     showSystemUi = true)
