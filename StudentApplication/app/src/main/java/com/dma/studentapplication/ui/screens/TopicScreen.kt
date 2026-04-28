@@ -10,7 +10,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.dma.studentapplication.viewmodel.QuizViewModel
+import com.dma.studentapplication.ui.theme.BebasFont
 
 @Composable
 fun TopicScreen(
@@ -19,7 +21,6 @@ fun TopicScreen(
     onTopicSelected: () -> Unit
 ) {
 
-    // List of topics linked to JSON files
     val topics = listOf(
         "Activity & Intent" to "activity_&_intent.json",
         "Jetpack Compose" to "jetpack_compose.json",
@@ -34,7 +35,12 @@ fun TopicScreen(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-        Text("ANDROID TOPICS")
+        Text(
+            text = "ANDROID TOPICS",
+            fontFamily = BebasFont,
+            fontSize = 28.sp,
+            letterSpacing = 2.sp
+        )
 
         Spacer(modifier = Modifier.height(20.dp))
 
