@@ -14,6 +14,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.dma.studentapplication.ui.theme.StudentApplicationTheme
 import com.dma.studentapplication.ui.screens.TopicScreen
 import com.dma.studentapplication.viewmodel.QuizViewModel
+import com.dma.studentapplication.ui.screens.QuizScreen
 
 class MainActivity : ComponentActivity() {
 
@@ -50,15 +51,14 @@ fun StudentApplication() {
 
     } else {
 
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
-        ) {
-            Text("Quiz Starting..")
-        }
+        QuizScreen(
+            viewModel = viewModel,
+            onQuizFinished = {
+                // Summary screen will be added next
+            }
+        )
     }
 }
-
 @Preview(showBackground = true,
     showSystemUi = true)
 @Composable
