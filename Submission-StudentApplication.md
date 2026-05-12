@@ -16,7 +16,7 @@ PLEASE COMMIT TO THE MAIN BRANCH
 (Please note that all these screens are not required - please add/remove as applicable)
 
 |   **Application Screen 1 ${\color{green}-- }$**   |   **Application Screen 2 ${\color{green}-- }$**    | **Application Screen 3 ${\color{green}-- }$**   |  **Application Screen 4 ${\color{green}-- }$**
-|:-------------------------------------------:|:-------------------------------------------:|:-------------------------------------------:|
+|:-------------------------------------------:|:-------------------------------------------:|:-------------------------------------------:||:-------------------------------------------:|
 | <img src="./images/Screen1.png" width="220"/> | <img src="./images/Screen2.png" width="220"/>  |  <img src="./images/Screen3.png" width="220"/> | <img src="./images/Revisedscreen3.png" width="220"/> |
 
 
