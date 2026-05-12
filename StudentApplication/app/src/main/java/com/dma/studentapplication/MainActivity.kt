@@ -1,27 +1,28 @@
 package com.dma.studentapplication
 
+import android.app.Application
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
-import com.dma.studentapplication.ui.theme.StudentApplicationTheme
-import com.dma.studentapplication.ui.screens.TopicScreen
-import com.dma.studentapplication.viewmodel.QuizViewModel
 import com.dma.studentapplication.ui.screens.QuizScreen
 import com.dma.studentapplication.ui.screens.SummaryScreen
+import com.dma.studentapplication.ui.screens.TopicScreen
+import com.dma.studentapplication.ui.theme.StudentApplicationTheme
+import com.dma.studentapplication.viewmodel.QuizViewModel
 
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         enableEdgeToEdge()
+
         setContent {
             StudentApplicationTheme(dynamicColor = false) {
                 StudentApplication()
@@ -30,26 +31,29 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-
 @Composable
 fun StudentApplication() {
 
-    val viewModel = androidx.compose.runtime.remember {
-        QuizViewModel()
+    val context = LocalContext.current
+
+    val viewModel = remember {
+        QuizViewModel(
+            application = context.applicationContext as Application
+        )
     }
 
-    val startQuiz = androidx.compose.runtime.remember {
-        androidx.compose.runtime.mutableStateOf(false)
+    val startQuiz = remember {
+        mutableStateOf(false)
     }
 
-    val showSummary = androidx.compose.runtime.remember {
-        androidx.compose.runtime.mutableStateOf(false)
+    val showSummary = remember {
+        mutableStateOf(false)
     }
 
     if (!startQuiz.value) {
 
         TopicScreen(
-            context = androidx.compose.ui.platform.LocalContext.current,
+            context = context,
             viewModel = viewModel,
             onTopicSelected = {
                 startQuiz.value = true
@@ -77,11 +81,14 @@ fun StudentApplication() {
         )
     }
 }
-@Preview(showBackground = true,
-    showSystemUi = true)
+
+@Preview(
+    showBackground = true,
+    showSystemUi = true
+)
 @Composable
 fun StudentApplicationPreview() {
-    StudentApplicationTheme {
+    StudentApplicationTheme(dynamicColor = false) {
         StudentApplication()
     }
 }
