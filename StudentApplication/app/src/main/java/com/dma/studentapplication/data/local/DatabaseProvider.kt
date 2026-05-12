@@ -15,7 +15,9 @@ object DatabaseProvider {
                 context.applicationContext,
                 QuizDatabase::class.java,
                 "quiz_database"
-            ).build()
+            )
+                .fallbackToDestructiveMigration()
+                .build()
 
             INSTANCE = instance
 
@@ -23,4 +25,3 @@ object DatabaseProvider {
         }
     }
 }
-
