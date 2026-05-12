@@ -9,6 +9,7 @@ import com.dma.studentapplication.data.local.QuizHistoryEntity
 import com.dma.studentapplication.model.Question
 import com.dma.studentapplication.repository.QuizHistoryRepository
 import com.dma.studentapplication.repository.QuizRepository
+import com.dma.studentapplication.data.local.QuizAnswerEntity
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -136,7 +137,6 @@ class QuizViewModel(
             topic = currentState.topicName,
             score = currentState.score,
             totalQuestions = currentState.questions.size,
-
             date = SimpleDateFormat(
                 "dd MMM yyyy, HH:mm",
                 Locale.getDefault()
@@ -145,9 +145,24 @@ class QuizViewModel(
 
         viewModelScope.launch {
 
-            historyRepository.insertQuizResult(
-                quizHistory
-            )
+            val quizHistoryId =
+                historyRepository.insertQuizResult(quizHistory).toInt()
+
+            val savedAnswers =
+                currentState.answeredQuestions.map { answerResult ->
+
+                    val question = answerResult.question
+
+                    QuizAnswerEntity(
+                        quizHistoryId = quizHistoryId,
+                        questionText = question.questionText,
+                        correctAnswer = question.options[question.correctAnswerIndex],
+                        selectedAnswer = question.options[answerResult.selectedAnswerIndex],
+                        isCorrect = answerResult.isCorrect
+                    )
+                }
+
+            historyRepository.insertQuizAnswers(savedAnswers)
         }
     }
 

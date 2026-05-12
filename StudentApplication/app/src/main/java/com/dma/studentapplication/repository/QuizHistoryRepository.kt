@@ -1,5 +1,6 @@
 package com.dma.studentapplication.repository
 
+import com.dma.studentapplication.data.local.QuizAnswerEntity
 import com.dma.studentapplication.data.local.QuizHistoryDao
 import com.dma.studentapplication.data.local.QuizHistoryEntity
 
@@ -9,8 +10,14 @@ class QuizHistoryRepository(
 
     suspend fun insertQuizResult(
         quizHistory: QuizHistoryEntity
+    ): Long {
+        return dao.insertQuizResult(quizHistory)
+    }
+
+    suspend fun insertQuizAnswers(
+        answers: List<QuizAnswerEntity>
     ) {
-        dao.insertQuizResult(quizHistory)
+        dao.insertQuizAnswers(answers)
     }
 
     fun getAllQuizHistory() =
@@ -21,4 +28,7 @@ class QuizHistoryRepository(
 
     fun getAllTopics() =
         dao.getAllTopics()
+
+    fun getAnswersForQuiz(quizHistoryId: Int) =
+        dao.getAnswersForQuiz(quizHistoryId)
 }
