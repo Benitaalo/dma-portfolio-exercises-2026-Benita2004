@@ -19,4 +19,3 @@ data class QuizAnswerEntity(
 
     val isCorrect: Boolean
 )
-

@@ -6,10 +6,15 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.dma.studentapplication.ui.screens.HistoryDetailScreen
 import com.dma.studentapplication.ui.screens.HistoryScreen
 import com.dma.studentapplication.ui.screens.QuizScreen
 import com.dma.studentapplication.ui.screens.SummaryScreen
@@ -37,86 +42,92 @@ fun StudentApplication() {
 
     val context = LocalContext.current
 
+    val navController = rememberNavController()
+
     val viewModel = remember {
         QuizViewModel(
             application = context.applicationContext as Application
         )
     }
 
-    val startQuiz = remember {
-        mutableStateOf(false)
-    }
+    NavHost(
+        navController = navController,
+        startDestination = "topic"
+    ) {
 
-    val showSummary = remember {
-        mutableStateOf(false)
-    }
-
-    val showHistory = remember {
-        mutableStateOf(false)
-    }
-
-    val selectedHistoryId = remember {
-        mutableStateOf<Int?>(null)
-    }
-
-    when {
-
-        // Show history screen
-        showHistory.value -> {
-
-            HistoryScreen(
-                viewModel = viewModel,
-
-                onHistoryClicked = { historyId ->
-                    selectedHistoryId.value = historyId
-                },
-
-                onBackClicked = {
-                    showHistory.value = false
-                }
-            )
-        }
-
-        // Show topic screen
-        !startQuiz.value -> {
-
+        composable("topic") {
             TopicScreen(
                 context = context,
                 viewModel = viewModel,
 
                 onTopicSelected = {
-                    startQuiz.value = true
-                    showSummary.value = false
+                    navController.navigate("quiz")
                 },
 
                 onHistoryClicked = {
-                    showHistory.value = true
+                    navController.navigate("history")
                 }
             )
         }
 
-        // Show summary screen
-        showSummary.value -> {
-
-            SummaryScreen(
-                viewModel = viewModel,
-
-                onRestart = {
-                    startQuiz.value = false
-                    showSummary.value = false
-                    showHistory.value = false
-                }
-            )
-        }
-
-        // Show quiz screen
-        else -> {
-
+        composable("quiz") {
             QuizScreen(
                 viewModel = viewModel,
 
                 onQuizFinished = {
-                    showSummary.value = true
+                    navController.navigate("summary")
+                }
+            )
+        }
+
+        composable("summary") {
+            SummaryScreen(
+                viewModel = viewModel,
+
+                onRestart = {
+                    viewModel.resetQuiz()
+
+                    navController.navigate("topic") {
+                        popUpTo("topic") {
+                            inclusive = true
+                        }
+                    }
+                }
+            )
+        }
+
+        composable("history") {
+            HistoryScreen(
+                viewModel = viewModel,
+
+                onHistoryClicked = { historyId ->
+                    navController.navigate("historyDetail/$historyId")
+                },
+
+                onBackClicked = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        composable(
+            route = "historyDetail/{historyId}",
+            arguments = listOf(
+                navArgument("historyId") {
+                    type = NavType.IntType
+                }
+            )
+        ) { backStackEntry ->
+
+            val historyId =
+                backStackEntry.arguments?.getInt("historyId") ?: 0
+
+            HistoryDetailScreen(
+                viewModel = viewModel,
+                historyId = historyId,
+
+                onBackClicked = {
+                    navController.popBackStack()
                 }
             )
         }
@@ -129,7 +140,6 @@ fun StudentApplication() {
 )
 @Composable
 fun StudentApplicationPreview() {
-
     StudentApplicationTheme(dynamicColor = false) {
         StudentApplication()
     }

@@ -28,9 +28,10 @@ fun SummaryScreen(
 
     val state = viewModel.uiState.collectAsState().value
 
-    // Save quiz result when summary screen opens
-    LaunchedEffect(Unit) {
-        viewModel.saveQuizResult()
+    LaunchedEffect(state.quizFinished) {
+        if (state.quizFinished) {
+            viewModel.saveQuizResult()
+        }
     }
 
     Column(
@@ -41,7 +42,6 @@ fun SummaryScreen(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-        // Title
         Text(
             text = "Quiz Finished!",
             fontSize = 30.sp,
@@ -51,7 +51,6 @@ fun SummaryScreen(
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        // Score
         Text(
             text = "You scored ${state.score} out of ${state.questions.size}",
             fontSize = 18.sp,
@@ -61,7 +60,6 @@ fun SummaryScreen(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // Answer Review Cards
         LazyColumn(
             modifier = Modifier
                 .fillMaxWidth()
@@ -79,7 +77,6 @@ fun SummaryScreen(
 
         Spacer(modifier = Modifier.height(14.dp))
 
-        // Restart Button
         Button(
             onClick = {
                 viewModel.resetQuiz()
@@ -114,8 +111,6 @@ fun AnswerReviewCard(
     answerResult: AnswerResult
 ) {
 
-    // Green for correct answers
-    // Red for incorrect answers
     val cardColour = if (answerResult.isCorrect) {
         Color(0xFFA8E89B)
     } else {
@@ -140,7 +135,6 @@ fun AnswerReviewCard(
             .padding(14.dp)
     ) {
 
-        // Question text
         Text(
             text = question.questionText,
             fontSize = 15.sp,
@@ -151,7 +145,6 @@ fun AnswerReviewCard(
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        // Correct answer
         Text(
             text = "Correct Answer: $correctAnswer",
             fontSize = 14.sp,
@@ -159,7 +152,6 @@ fun AnswerReviewCard(
             color = Color(0xFF1E1E1E)
         )
 
-        // User answer if incorrect
         if (!answerResult.isCorrect) {
 
             Spacer(modifier = Modifier.height(6.dp))

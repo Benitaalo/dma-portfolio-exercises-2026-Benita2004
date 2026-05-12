@@ -5,11 +5,11 @@ import android.content.Context
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.dma.studentapplication.data.local.DatabaseProvider
+import com.dma.studentapplication.data.local.QuizAnswerEntity
 import com.dma.studentapplication.data.local.QuizHistoryEntity
 import com.dma.studentapplication.model.Question
 import com.dma.studentapplication.repository.QuizHistoryRepository
 import com.dma.studentapplication.repository.QuizRepository
-import com.dma.studentapplication.data.local.QuizAnswerEntity
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -49,7 +49,6 @@ class QuizViewModel(
     private val historyRepository =
         QuizHistoryRepository(dao)
 
-    // Quiz history flow from ROOM database
     val quizHistory = historyRepository
         .getAllQuizHistory()
         .stateIn(
@@ -63,11 +62,14 @@ class QuizViewModel(
     val uiState: StateFlow<QuizUiState> =
         _uiState.asStateFlow()
 
+    private var quizResultSaved = false
+
     fun startQuiz(
         context: Context,
         topicName: String,
         fileName: String
     ) {
+        quizResultSaved = false
 
         val loadedQuestions =
             repository.loadQuestions(context, fileName)
@@ -84,15 +86,13 @@ class QuizViewModel(
     fun submitAnswer(
         selectedAnswerIndex: Int
     ) {
-
         val currentState = _uiState.value
 
         val currentQuestion =
             currentState.questions[currentState.currentQuestionIndex]
 
         val isCorrect =
-            selectedAnswerIndex ==
-                    currentQuestion.correctAnswerIndex
+            selectedAnswerIndex == currentQuestion.correctAnswerIndex
 
         val answerResult = AnswerResult(
             question = currentQuestion,
@@ -119,38 +119,49 @@ class QuizViewModel(
         _uiState.value = currentState.copy(
             score = newScore,
             currentQuestionIndex =
-                if (finished)
+                if (finished) {
                     currentState.currentQuestionIndex
-                else
-                    nextIndex,
-
+                } else {
+                    nextIndex
+                },
             quizFinished = finished,
             answeredQuestions = updatedAnswers
         )
     }
 
     fun saveQuizResult() {
-
         val currentState = _uiState.value
 
-        val quizHistory = QuizHistoryEntity(
-            topic = currentState.topicName,
-            score = currentState.score,
-            totalQuestions = currentState.questions.size,
-            date = SimpleDateFormat(
-                "dd MMM yyyy, HH:mm",
-                Locale.getDefault()
-            ).format(Date())
-        )
+        if (quizResultSaved) {
+            return
+        }
+
+        if (
+            currentState.questions.isEmpty() ||
+            currentState.answeredQuestions.isEmpty() ||
+            !currentState.quizFinished
+        ) {
+            return
+        }
+
+        quizResultSaved = true
 
         viewModelScope.launch {
+            val quizHistory = QuizHistoryEntity(
+                topic = currentState.topicName,
+                score = currentState.score,
+                totalQuestions = currentState.questions.size,
+                date = SimpleDateFormat(
+                    "dd MMM yyyy, HH:mm",
+                    Locale.getDefault()
+                ).format(Date())
+            )
 
             val quizHistoryId =
                 historyRepository.insertQuizResult(quizHistory).toInt()
 
             val savedAnswers =
                 currentState.answeredQuestions.map { answerResult ->
-
                     val question = answerResult.question
 
                     QuizAnswerEntity(
@@ -166,7 +177,12 @@ class QuizViewModel(
         }
     }
 
+    fun getAnswersForQuiz(
+        quizHistoryId: Int
+    ) = historyRepository.getAnswersForQuiz(quizHistoryId)
+
     fun resetQuiz() {
+        quizResultSaved = false
         _uiState.value = QuizUiState()
     }
 }
