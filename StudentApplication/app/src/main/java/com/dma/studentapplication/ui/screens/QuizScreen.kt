@@ -77,7 +77,7 @@ fun QuizScreen(
                         if (selectedIndex == null) {
                             selectedIndex = index
                             scope.launch {
-                                delay(700)
+                                delay(1250)
                                 viewModel.submitAnswer(index)
                             }
                         }
