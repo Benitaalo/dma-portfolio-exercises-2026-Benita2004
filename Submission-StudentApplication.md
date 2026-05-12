@@ -17,12 +17,12 @@ PLEASE COMMIT TO THE MAIN BRANCH
 
 |   **Application Screen 1 ${\color{green}-- todo}$**   |   **Application Screen 2 ${\color{green}-- todo}$**    | **Application Screen 3 ${\color{green}-- todo}$**   |
 |:-------------------------------------------:|:-------------------------------------------:|:-------------------------------------------:|
-| ![application part 1](./images/placeholder.jpg) | ![application part 2](./images/placeholder.jpg) |  ![application part 3](./images/placeholder.jpg) |
+| ![application part 1](./images/Screen 1.png) | ![application part 2](./images/Screen 2.png) |  ![application part 3](./images/Screen 3.png) |
 
 
 |   **Application Screen 4 ${\color{green}-- todo}$** |   **Application Screen 5 ${\color{green}-- todo}$**   |   **Application Screen 6 ${\color{green}-- todo}$**    |
 |:-------------------------------------------:|:-------------------------------------------:|:-------------------------------------------:|
-| ![application part 4](./images/placeholder.jpg) | ![application part 5](./images/placeholder.jpg) | ![application part 6](./images/placeholder.jpg) |
+| ![application part 4](./images/Revised Screen 1.png) | ![application part 5](./images/Screen 4.png) | ![application part 6](./images/Screen 5.png) |
 
 
 ---
