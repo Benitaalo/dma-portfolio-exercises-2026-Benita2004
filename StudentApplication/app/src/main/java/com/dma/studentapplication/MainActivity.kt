@@ -55,13 +55,25 @@ fun StudentApplication() {
         mutableStateOf(false)
     }
 
+    val selectedHistoryId = remember {
+        mutableStateOf<Int?>(null)
+    }
+
     when {
 
         // Show history screen
         showHistory.value -> {
 
             HistoryScreen(
-                viewModel = viewModel
+                viewModel = viewModel,
+
+                onHistoryClicked = { historyId ->
+                    selectedHistoryId.value = historyId
+                },
+
+                onBackClicked = {
+                    showHistory.value = false
+                }
             )
         }
 

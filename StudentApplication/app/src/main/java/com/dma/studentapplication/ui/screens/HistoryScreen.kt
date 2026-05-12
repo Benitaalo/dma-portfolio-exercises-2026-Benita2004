@@ -1,6 +1,7 @@
 package com.dma.studentapplication.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -26,7 +27,9 @@ import com.dma.studentapplication.viewmodel.QuizViewModel
 
 @Composable
 fun HistoryScreen(
-    viewModel: QuizViewModel
+    viewModel: QuizViewModel,
+    onHistoryClicked: (Int) -> Unit,
+    onBackClicked: () -> Unit
 ) {
 
     val historyList = viewModel.quizHistory.collectAsState().value
@@ -60,7 +63,11 @@ fun HistoryScreen(
                     imageVector = Icons.Default.ArrowBack,
                     contentDescription = "Back",
                     tint = Color.Black,
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier
+                        .size(20.dp)
+                        .clickable {
+                            onBackClicked()
+                        }
                 )
 
                 Spacer(modifier = Modifier.width(10.dp))
@@ -131,7 +138,12 @@ fun HistoryScreen(
 
             items(filteredList) { history ->
 
-                HistoryCard(history)
+                HistoryCard(
+                    history = history,
+                    onClick = {
+                        onHistoryClicked(history.id)
+                    }
+                )
             }
         }
     }
@@ -139,12 +151,16 @@ fun HistoryScreen(
 
 @Composable
 fun HistoryCard(
-    history: QuizHistoryEntity
+    history: QuizHistoryEntity,
+    onClick: () -> Unit
 ) {
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .clickable {
+                onClick()
+            }
             .background(
                 Color(0xFFE8DDCF),
                 RoundedCornerShape(12.dp)
