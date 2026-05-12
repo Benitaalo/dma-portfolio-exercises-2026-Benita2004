@@ -9,6 +9,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,7 +25,13 @@ fun SummaryScreen(
     viewModel: QuizViewModel,
     onRestart: () -> Unit
 ) {
+
     val state = viewModel.uiState.collectAsState().value
+
+    // Save quiz result when summary screen opens
+    LaunchedEffect(Unit) {
+        viewModel.saveQuizResult()
+    }
 
     Column(
         modifier = Modifier
@@ -61,8 +68,12 @@ fun SummaryScreen(
                 .weight(1f),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
+
             items(state.answeredQuestions) { answerResult ->
-                AnswerReviewCard(answerResult = answerResult)
+
+                AnswerReviewCard(
+                    answerResult = answerResult
+                )
             }
         }
 
@@ -74,15 +85,19 @@ fun SummaryScreen(
                 viewModel.resetQuiz()
                 onRestart()
             },
+
             modifier = Modifier
                 .width(140.dp)
                 .height(44.dp),
+
             shape = RoundedCornerShape(22.dp),
+
             colors = ButtonDefaults.buttonColors(
                 containerColor = Color(0xFF8A6500),
                 contentColor = Color.White
             )
         ) {
+
             Text(
                 text = "Restart Quiz",
                 fontSize = 14.sp,
