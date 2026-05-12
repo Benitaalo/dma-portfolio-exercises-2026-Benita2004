@@ -1,12 +1,21 @@
 package com.dma.studentapplication.viewmodel
 
+import android.app.Application
 import android.content.Context
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.dma.studentapplication.data.local.DatabaseProvider
+import com.dma.studentapplication.data.local.QuizHistoryEntity
 import com.dma.studentapplication.model.Question
+import com.dma.studentapplication.repository.QuizHistoryRepository
 import com.dma.studentapplication.repository.QuizRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 data class AnswerResult(
     val question: Question,
@@ -23,9 +32,19 @@ data class QuizUiState(
     val answeredQuestions: List<AnswerResult> = emptyList()
 )
 
-class QuizViewModel : ViewModel() {
+class QuizViewModel(
+    application: Application
+) : AndroidViewModel(application) {
 
     private val repository = QuizRepository()
+
+    private val dao =
+        DatabaseProvider
+            .getDatabase(application)
+            .quizHistoryDao()
+
+    private val historyRepository =
+        QuizHistoryRepository(dao)
 
     private val _uiState = MutableStateFlow(QuizUiState())
     val uiState: StateFlow<QuizUiState> = _uiState.asStateFlow()
@@ -70,6 +89,24 @@ class QuizViewModel : ViewModel() {
             quizFinished = finished,
             answeredQuestions = updatedAnswers
         )
+    }
+
+    fun saveQuizResult() {
+        val currentState = _uiState.value
+
+        val quizHistory = QuizHistoryEntity(
+            topic = currentState.topicName,
+            score = currentState.score,
+            totalQuestions = currentState.questions.size,
+            date = SimpleDateFormat(
+                "dd MMM yyyy, HH:mm",
+                Locale.getDefault()
+            ).format(Date())
+        )
+
+        viewModelScope.launch {
+            historyRepository.insertQuizResult(quizHistory)
+        }
     }
 
     fun resetQuiz() {
