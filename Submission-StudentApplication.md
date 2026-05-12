@@ -17,7 +17,7 @@ PLEASE COMMIT TO THE MAIN BRANCH
 
 |   **Application Screen 1 ${\color{green}-- }$**   |   **Application Screen 2 ${\color{green}-- }$**    | **Application Screen 3 ${\color{green}-- }$**   |  **Application Screen 4 ${\color{green}-- }$**
 |:-------------------------------------------:|:-------------------------------------------:|:-------------------------------------------:||:-------------------------------------------:|
-|<h4>Application Screen 1</h4><img src="./images/Screen1.png" width="220"/> | <h4>Application Screen 2</h4><img src="./images/Screen2.png" width="220"/>  |  <h4>Application Screen 3</h4><img src="./images/Screen3.png" width="220"/> | <h4>Application Screen 4</h4><img src="./images/Revisedcreen3.png" width="220"/> |
+| <img src="./images/Screen1.png" width="220"/> | <img src="./images/Screen2.png" width="220"/>  |  <img src="./images/Screen3.png" width="220"/> | <img src="./images/Revisedscreen3.png" width="220"/> |
 
 
 |   **Application Screen 5 ${\color{green}-- }$** |   **Application Screen 6 ${\color{green}-- }$**   |   **Application Screen 7 ${\color{green}-- }$**    |
