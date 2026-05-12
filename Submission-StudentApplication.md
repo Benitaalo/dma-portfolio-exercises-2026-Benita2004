@@ -17,7 +17,7 @@ PLEASE COMMIT TO THE MAIN BRANCH
 
 | **Application Screen 1 ${\color{green}-- }$** | **Application Screen 2 ${\color{green}-- }$** | **Application Screen 3 ${\color{green}-- }$** | **Application Screen 4 ${\color{green}-- }$** |
 |:---:|:---:|:---:|:---:|
-| ![application_part_1](./images/Screen1.png) | ![application_part_2](./images/Screen2.png) | ![application_part_3](./images/Screen3.png) | ![application_part_4](./images/Revisedcreen3.png) |
+| ![application_part_1](./images/Screen1.png) | ![application_part_2](./images/Screen2.png) | ![application_part_3](./images/Screen3.png) | ![application_part_4](./images/Revisedscreen3.png) |
 
 
 |   **Application Screen 5 ${\color{green}-- }$** |   **Application Screen 6 ${\color{green}-- }$**   |   **Application Screen 7 ${\color{green}-- }$**    |
