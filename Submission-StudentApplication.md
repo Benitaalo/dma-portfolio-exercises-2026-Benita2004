@@ -29,14 +29,7 @@ PLEASE COMMIT TO THE MAIN BRANCH
 
 # REFLECTIVE REPORT
 
-(As a guide, Indicative Content - lifecycle, activity, declarative UI (Compose), LazyLists, Serialization, ROOM, Recomposition, Orientation Changes, ViewModel, Design Patterns - please add to this list as appropriate 🙂 )
+# Reflective Report – Android Quiz Application Development
 
-Please format with appropriate markdown syntax - the choice of how to present it is up to you, suggestions are; long report, by feature, as a diary, by reference to commit points.
+## Introduction
 
-Code snippets and screenshots are encouraged to support your explanation
-
-Remember to include how AI has supported your development and understanding if applicable
-
-Please limit the wordcount to a maximum of 3000 words
-
-Include a bibliography if appropriate - this is excluded from a word count
