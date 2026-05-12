@@ -21,7 +21,8 @@ import com.dma.studentapplication.viewmodel.QuizViewModel
 fun TopicScreen(
     context: Context,
     viewModel: QuizViewModel,
-    onTopicSelected: () -> Unit
+    onTopicSelected: () -> Unit,
+    onHistoryClicked: () -> Unit
 ) {
 
     val topics = listOf(
@@ -35,6 +36,7 @@ fun TopicScreen(
         modifier = Modifier
             .fillMaxSize()
             .padding(top = 48.dp),
+
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
@@ -50,31 +52,47 @@ fun TopicScreen(
 
         LazyColumn(
             verticalArrangement = Arrangement.spacedBy(10.dp),
+
             modifier = Modifier
                 .fillMaxWidth()
+                .weight(1f)
                 .padding(horizontal = 20.dp)
         ) {
+
             items(topics) { (name, file) ->
 
                 Button(
                     onClick = {
-                        viewModel.startQuiz(context, name, file)
+                        viewModel.startQuiz(
+                            context,
+                            name,
+                            file
+                        )
+
                         onTopicSelected()
                     },
+
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(42.dp),
+
                     shape = RoundedCornerShape(10.dp),
+
                     colors = ButtonDefaults.buttonColors(
                         containerColor = Color(0xFF8A6500),
                         contentColor = Color.White
                     ),
+
                     contentPadding = PaddingValues(horizontal = 16.dp)
                 ) {
+
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.Start
+
+                        horizontalArrangement =
+                            Arrangement.Start
                     ) {
+
                         Text(
                             text = name,
                             fontSize = 14.sp
@@ -82,6 +100,31 @@ fun TopicScreen(
                     }
                 }
             }
+        }
+
+        // History Button
+        Button(
+            onClick = {
+                onHistoryClicked()
+            },
+
+            modifier = Modifier
+                .padding(bottom = 24.dp)
+                .width(180.dp)
+                .height(42.dp),
+
+            shape = RoundedCornerShape(20.dp),
+
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color(0xFF8A6500),
+                contentColor = Color.White
+            )
+        ) {
+
+            Text(
+                text = "Quiz History",
+                fontSize = 14.sp
+            )
         }
     }
 }
