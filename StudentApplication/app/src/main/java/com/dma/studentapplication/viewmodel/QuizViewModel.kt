@@ -10,8 +10,10 @@ import com.dma.studentapplication.model.Question
 import com.dma.studentapplication.repository.QuizHistoryRepository
 import com.dma.studentapplication.repository.QuizRepository
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -46,13 +48,31 @@ class QuizViewModel(
     private val historyRepository =
         QuizHistoryRepository(dao)
 
-    private val _uiState = MutableStateFlow(QuizUiState())
-    val uiState: StateFlow<QuizUiState> = _uiState.asStateFlow()
+    // Quiz history flow from ROOM database
+    val quizHistory = historyRepository
+        .getAllQuizHistory()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = emptyList()
+        )
 
-    fun startQuiz(context: Context, topicName: String, fileName: String) {
-        val loadedQuestions = repository.loadQuestions(context, fileName).questions
-            .shuffled()
-            .take(10)
+    private val _uiState = MutableStateFlow(QuizUiState())
+
+    val uiState: StateFlow<QuizUiState> =
+        _uiState.asStateFlow()
+
+    fun startQuiz(
+        context: Context,
+        topicName: String,
+        fileName: String
+    ) {
+
+        val loadedQuestions =
+            repository.loadQuestions(context, fileName)
+                .questions
+                .shuffled()
+                .take(10)
 
         _uiState.value = QuizUiState(
             topicName = topicName,
@@ -60,11 +80,18 @@ class QuizViewModel(
         )
     }
 
-    fun submitAnswer(selectedAnswerIndex: Int) {
-        val currentState = _uiState.value
-        val currentQuestion = currentState.questions[currentState.currentQuestionIndex]
+    fun submitAnswer(
+        selectedAnswerIndex: Int
+    ) {
 
-        val isCorrect = selectedAnswerIndex == currentQuestion.correctAnswerIndex
+        val currentState = _uiState.value
+
+        val currentQuestion =
+            currentState.questions[currentState.currentQuestionIndex]
+
+        val isCorrect =
+            selectedAnswerIndex ==
+                    currentQuestion.correctAnswerIndex
 
         val answerResult = AnswerResult(
             question = currentQuestion,
@@ -72,32 +99,44 @@ class QuizViewModel(
             isCorrect = isCorrect
         )
 
-        val updatedAnswers = currentState.answeredQuestions + answerResult
+        val updatedAnswers =
+            currentState.answeredQuestions + answerResult
 
-        val newScore = if (isCorrect) {
-            currentState.score + 1
-        } else {
-            currentState.score
-        }
+        val newScore =
+            if (isCorrect) {
+                currentState.score + 1
+            } else {
+                currentState.score
+            }
 
-        val nextIndex = currentState.currentQuestionIndex + 1
-        val finished = nextIndex >= currentState.questions.size
+        val nextIndex =
+            currentState.currentQuestionIndex + 1
+
+        val finished =
+            nextIndex >= currentState.questions.size
 
         _uiState.value = currentState.copy(
             score = newScore,
-            currentQuestionIndex = if (finished) currentState.currentQuestionIndex else nextIndex,
+            currentQuestionIndex =
+                if (finished)
+                    currentState.currentQuestionIndex
+                else
+                    nextIndex,
+
             quizFinished = finished,
             answeredQuestions = updatedAnswers
         )
     }
 
     fun saveQuizResult() {
+
         val currentState = _uiState.value
 
         val quizHistory = QuizHistoryEntity(
             topic = currentState.topicName,
             score = currentState.score,
             totalQuestions = currentState.questions.size,
+
             date = SimpleDateFormat(
                 "dd MMM yyyy, HH:mm",
                 Locale.getDefault()
@@ -105,7 +144,10 @@ class QuizViewModel(
         )
 
         viewModelScope.launch {
-            historyRepository.insertQuizResult(quizHistory)
+
+            historyRepository.insertQuizResult(
+                quizHistory
+            )
         }
     }
 
