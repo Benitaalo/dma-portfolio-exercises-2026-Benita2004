@@ -6,10 +6,11 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
+import com.dma.studentapplication.ui.screens.HistoryScreen
 import com.dma.studentapplication.ui.screens.QuizScreen
 import com.dma.studentapplication.ui.screens.SummaryScreen
 import com.dma.studentapplication.ui.screens.TopicScreen
@@ -50,35 +51,63 @@ fun StudentApplication() {
         mutableStateOf(false)
     }
 
-    if (!startQuiz.value) {
+    val showHistory = remember {
+        mutableStateOf(false)
+    }
 
-        TopicScreen(
-            context = context,
-            viewModel = viewModel,
-            onTopicSelected = {
-                startQuiz.value = true
-                showSummary.value = false
-            }
-        )
+    when {
 
-    } else if (showSummary.value) {
+        // Show history screen
+        showHistory.value -> {
 
-        SummaryScreen(
-            viewModel = viewModel,
-            onRestart = {
-                startQuiz.value = false
-                showSummary.value = false
-            }
-        )
+            HistoryScreen(
+                viewModel = viewModel
+            )
+        }
 
-    } else {
+        // Show topic screen
+        !startQuiz.value -> {
 
-        QuizScreen(
-            viewModel = viewModel,
-            onQuizFinished = {
-                showSummary.value = true
-            }
-        )
+            TopicScreen(
+                context = context,
+                viewModel = viewModel,
+
+                onTopicSelected = {
+                    startQuiz.value = true
+                    showSummary.value = false
+                },
+
+                onHistoryClicked = {
+                    showHistory.value = true
+                }
+            )
+        }
+
+        // Show summary screen
+        showSummary.value -> {
+
+            SummaryScreen(
+                viewModel = viewModel,
+
+                onRestart = {
+                    startQuiz.value = false
+                    showSummary.value = false
+                    showHistory.value = false
+                }
+            )
+        }
+
+        // Show quiz screen
+        else -> {
+
+            QuizScreen(
+                viewModel = viewModel,
+
+                onQuizFinished = {
+                    showSummary.value = true
+                }
+            )
+        }
     }
 }
 
@@ -88,6 +117,7 @@ fun StudentApplication() {
 )
 @Composable
 fun StudentApplicationPreview() {
+
     StudentApplicationTheme(dynamicColor = false) {
         StudentApplication()
     }
