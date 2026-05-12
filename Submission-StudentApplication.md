@@ -17,12 +17,12 @@ PLEASE COMMIT TO THE MAIN BRANCH
 
 | **Application Screen 1 ${\color{green}-- }$** | **Application Screen 2 ${\color{green}-- }$** | **Application Screen 3 ${\color{green}-- }$** | **Application Screen 4 ${\color{green}-- }$** |
 |:---:|:---:|:---:|:---:|
-| ![application_part_1](./images/Screen1.png) | ![application_part_2](./images/Screen2.png) | ![application_part_3](./images/Screen3.png) | ![application_part_4](./images/Revisedscreen3.png) |
+| ![Screen_1](./images/Screen1.png) | ![Screen_2](./images/Screen2.png) | ![Screen_3](./images/Screen3.png) | ![RevisedScreen_3](./images/Revisedscreen3.png) |
 
 
 |   **Application Screen 5 ${\color{green}-- }$** |   **Application Screen 6 ${\color{green}-- }$**   |   **Application Screen 7 ${\color{green}-- }$**    |
 |:-------------------------------------------:|:-------------------------------------------:|:-------------------------------------------:|
-| ![application part 5](./images/Revisedscreen1.png) | ![application part 6](./images/Screen4.png) | ![application part 7](./images/Screen5.png) |
+| ![Revised Screen 1](./images/Revisedscreen1.png) | ![Screen 4](./images/Screen4.png) | ![Screen 5](./images/Screen5.png) |
 
 
 ---
