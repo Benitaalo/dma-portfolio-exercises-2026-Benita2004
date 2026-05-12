@@ -4,8 +4,11 @@ import androidx.room.Database
 import androidx.room.RoomDatabase
 
 @Database(
-    entities = [QuizHistoryEntity::class],
-    version = 1
+    entities = [
+        QuizHistoryEntity::class,
+        QuizAnswerEntity::class
+    ],
+    version = 2
 )
 
 abstract class QuizDatabase : RoomDatabase() {
