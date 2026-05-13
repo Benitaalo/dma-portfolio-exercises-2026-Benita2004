@@ -386,7 +386,13 @@ Earlier development stages focused mainly on implementing core functionality qui
 
 ---
 # AI Usage
-Artificial intelligence tools were used occasionally during development and report preparation to support debugging, explain Android development concepts, refine technical explanations, and improve written clarity. All implementation, testing, architectural decisions, and final submitted content were reviewed, modified, and understood independently throughout the project.
+| Area                       | How AI Was Used                                                                                                                                                         | Outcome                                                                                                |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Debugging Support          | Used occasionally to help identify possible causes of Compose, navigation, and ROOM Database issues.                                                                    | Helped narrow down errors more quickly during development and testing.                                 |
+| Concept Explanation        | Used to explain Android concepts such as MVVM architecture, StateFlow, coroutines, recomposition, and Navigation Compose.                                               | Improved understanding of how different Android components interacted within the application.          |
+| Code Review and Refinement | Used to review sections of code and suggest cleaner ways to organise logic between composables, ViewModels, and repositories.                                           | Assisted with improving code structure and reducing repeated logic.                                    |
+| Reflective Report Support  | Used to help refine technical explanations, improve clarity, and structure reflective writing more effectively.                                                         | Helped improve readability and organisation of the final report.                                       |
+| Independent Development    | All implementation, debugging, testing, architectural decisions, and final submitted work were reviewed, modified, and understood independently throughout the project. | Ensured the final application and report reflected independent understanding of the technologies used. |
 
 # Conclusion
 
