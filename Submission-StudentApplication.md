@@ -386,7 +386,7 @@ The project also demonstrated the importance of iterative development, debugging
 
 Although the application successfully met the coursework requirements and included several extension features, there are still areas that could be improved further. These include accessibility support, automated testing, more consistent theme management, and a stronger database structure for handling relationships between questions and answers. Overall, the project significantly improved practical understanding of Android development while also providing experience with mobile architecture, reactive programming principles, debugging workflows, persistence systems, and multi-screen application design.
 
-REFERENCE LIST
+# REFERENCE LIST
 
 Abbas, M., Amjad, M.U., Zubair, S., Amin, A., Arif, S. and Khan, M.A.I. (2025) ‘Unraveling database choices in Android Studio: A comparative analysis of SQLite and Room Persistence Library’, Contemporary Journal of Social Science Review, 3(1), pp. 602–611. Available at: https://contemporaryjournal.com/index.php/14/article/view/346 (Accessed: 13 May 2026).
 
