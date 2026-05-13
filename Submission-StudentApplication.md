@@ -216,6 +216,14 @@ val loadedQuestions =
 ```
 This structure improved maintainability because new quiz categories could be added without modifying composable screens or quiz logic. Separating question data from the interface also created a cleaner architecture compared to hardcoding questions directly inside Kotlin files.
 
+A short delay was also introduced after answer selection so users could briefly see which option they selected before the application progressed automatically to the next question. This improved the overall quiz flow and created a smoother user experience during navigation between questions.
+
+```kotlin
+scope.launch {
+    delay(1250)
+    viewModel.submitAnswer(index)
+}
+```
 Answer handling logic was managed inside the ViewModel. When answers were selected, the application checked correctness, updated scores, stored answer summaries, and progressed to the next question.
 
 ```kotlin 
