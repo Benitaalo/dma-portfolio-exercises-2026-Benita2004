@@ -377,6 +377,8 @@ However, the lack of automated testing remains one of the main limitations of th
 Earlier development stages focused mainly on implementing core functionality quickly. As more functionality was added, some parts of the application became harder to manage and later needed refactoring to improve organisation and reduce repeated logic. Despite these challenges, debugging was one of the most valuable learning experiences within the project because it improved understanding of Android behaviour and application structure beyond simply implementing visible features.
 
 ---
+# AI USAGE
+Artificial intelligence tools were used occasionally during development and report writing to support debugging, explain Android development concepts, improve understanding of Jetpack Compose and ROOM Database behaviour, and refine sections of reflective writing. All implementation, testing, debugging decisions, application structure, and final submitted work were reviewed, modified, and understood independently as part of the development process.
 
 # Conclusion
 
