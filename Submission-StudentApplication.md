@@ -386,4 +386,28 @@ The project also demonstrated the importance of iterative development, debugging
 
 Although the application successfully met the coursework requirements and included several extension features, there are still areas that could be improved further. These include accessibility support, automated testing, more consistent theme management, and a stronger database structure for handling relationships between questions and answers. Overall, the project significantly improved practical understanding of Android development while also providing experience with mobile architecture, reactive programming principles, debugging workflows, persistence systems, and multi-screen application design.
 
+REFERENCE LIST
+
+Abbas, M., Amjad, M.U., Zubair, S., Amin, A., Arif, S. and Khan, M.A.I. (2025) ‘Unraveling database choices in Android Studio: A comparative analysis of SQLite and Room Persistence Library’, Contemporary Journal of Social Science Review, 3(1), pp. 602–611. Available at: https://contemporaryjournal.com/index.php/14/article/view/346 (Accessed: 13 May 2026).
+
+Android Developers (2025) Guide to app architecture. Available at: https://developer.android.com/topic/architecture (Accessed: 13 May 2026).
+
+Android Developers (2025) Jetpack Compose documentation. Available at: https://developer.android.com/jetpack/compose (Accessed: 13 May 2026).
+
+Android Developers (2025) Lists and grids in Compose. Available at: https://developer.android.com/develop/ui/compose/lists (Accessed: 13 May 2026).
+
+Android Developers (2025) Navigation in Jetpack Compose. Available at: https://developer.android.com/develop/ui/compose/navigation (Accessed: 13 May 2026).
+
+Android Developers (2025) Save data in a local database using Room. Available at: https://developer.android.com/training/data-storage/room (Accessed: 13 May 2026).
+
+Android Developers (2025) StateFlow and SharedFlow. Available at: https://developer.android.com/kotlin/flow/stateflow-and-sharedflow (Accessed: 13 May 2026).
+
+GitHub (2025) GitHub documentation. Available at: https://docs.github.com/en (Accessed: 13 May 2026).
+
+Kotlin (2025) Coroutines Guide. Available at: https://kotlinlang.org/docs/coroutines-guide.html (Accessed: 13 May 2026).
+
+Kotlin (2025) Kotlin Serialization Guide. Available at: https://kotlinlang.org/docs/serialization.html (Accessed: 13 May 2026).
+
+Phillips, B., Stewart, C. and Hardy, K. (2024) Android Programming: The Big Nerd Ranch Guide. 6th edn. Boston: Pearson.
+
 
