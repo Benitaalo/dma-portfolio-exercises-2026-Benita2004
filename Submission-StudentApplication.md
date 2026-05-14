@@ -34,22 +34,21 @@ PLEASE COMMIT TO THE MAIN BRANCH
 
 # Introduction
 
-This report reflects on the design, development, implementation, and evaluation of a quiz-based Android application developed using Kotlin and Jetpack Compose. The application was created for the Developing Mobile Applications module and was designed to meet the main coursework requirements while also including several extension features. The completed application allows users to select Android-related quiz topics, answer ten multiple-choice questions, receive a final score, review answered questions, and store quiz history locally using ROOM Database.
+This report reflects on the design, development, implementation, and evaluation of a quiz-based Android application developed using Kotlin and Jetpack Compose. The application was created for the Developing Mobile Applications module and was designed to meet the main coursework requirements and several extension features. The completed application allows users to select Android-related quiz topics, answer ten multiple-choice questions, receive a final score, review answered questions, and store quiz history locally using ROOM Database.
 
-The project was developed using Android Studio and Kotlin as the primary programming language. Several modern Android development technologies were used throughout the application including Jetpack Compose, MVVM architecture, StateFlow, Navigation Compose, Kotlin Serialization, ROOM Database, coroutines, and LazyColumn (Android Developers, 2025; Kotlin, 2025). Although the application initially started as a relatively simple quiz system, development became more complex as features such as quiz history, answer review screens, ROOM persistence, and multi-screen navigation were added. These created several challenges like state management, recomposition behaviour, navigation flow, and application structure. A large amount of the learning came from debugging these issues and improving how logic was organised between composable screens, the ViewModel, and repository classes. This also provided a stronger understanding of how Android applications manage state and configuration changes across multiple screens.
+The project was developed using Android Studio and Kotlin as the primary programming language. Several modern Android development technologies were used throughout the application including Jetpack Compose, MVVM architecture, StateFlow, Navigation Compose, Kotlin Serialization, ROOM Database, coroutines, and LazyColumn (Android Developers, 2025; Kotlin, 2025). Although the application initially started as a relatively simple quiz system, development became more complex as features such as quiz history, answer review screens, ROOM persistence, and multi-screen navigation were added. These created several challenges like state management, recomposition behaviour, navigation flow, and application structure. Much of the learning came from debugging these issues and improving how logic was organised between composable screens, the ViewModel, and repository classes. Working through these problems also made it easier to understand how Android applications manage state and screen behaviour across different parts of the application.
 
-GitHub was used throughout the project to manage development progress and document changes to the application. A total of 89 commits were created during development, covering feature additions, UI improvements, navigation updates, debugging fixes, and database integration. Maintaining regular commits helped track progression across the project and made it easier to isolate issues during debugging. Overall, the completed application successfully met the coursework requirements while also improving understanding of modern Android development concepts including state management, persistence, reactive UI behaviour, and multi-screen application architecture.
+GitHub was used throughout the project to manage development progress and document changes to the application. A total of 92 commits were created during development, covering feature additions, UI improvements, navigation updates, debugging fixes, and database integration. Maintaining regular commits helped track progression across the project and made it easier to isolate issues during debugging. Overall, the completed application successfully met the coursework requirements and also aided in improving understanding of modern Android development concepts such as state management, persistence, reactive UI behaviour, and multi-screen application architecture.
 
 ---
 
 # Project Planning and Development Lifecycle
 
-The project followed an incremental development process where the main quiz functionality was completed before more advanced features were introduced. Earlier development focused on topic selection, question loading, answer selection, score calculation, and navigation between quiz screens. Once these systems were working reliably, additional functionality such as answer review summaries, ROOM Database persistence, history filtering, and detailed review screens was added gradually. This approach made debugging easier because individual systems could be tested before the application became more complex. This staged approach became important because several systems depended on each other later in development. For example, it was easier to test navigation flow before introducing database persistence, and score calculation could be validated properly before answer review systems were implemented.
+The project was developed in stages, beginning with the core quiz functionality before additional features such as quiz history, answer review systems, and ROOM persistence were added. Earlier development focused on topic selection, question loading, answer selection, score calculation, and navigation between quiz screens. Once these systems were working reliably, additional functionality such as answer review summaries, ROOM Database persistence, history filtering, and detailed review screens was added gradually. This approach made debugging easier because individual systems could be tested before the application became more complex. This staged approach became important because several systems depended on each other later in development. For example, it was easier to test navigation flow before introducing database persistence, and score calculation could be validated properly before answer review systems were implemented.
 
-One issue encountered during development involved keeping the application organised as more features were added. Earlier versions of the project placed too much logic directly inside composable screens. Although this initially accelerated development, it later became harder to maintain and debug as the application expanded. As the project expanded, logic was gradually moved into the ViewModel and repository classes to improve structure and reduce repeated code which is why GitHub was an important part of the development process because it allowed changes to be tracked gradually instead of uploading large updates all at once. Features, fixes, and UI improvements were implemented in smaller stages, making debugging easier when issues appeared during development.
+One issue encountered during development was keeping the application organised as more features were added. Earlier versions of the project placed too much logic directly inside composable screens. Although this initially accelerated development, it later became harder to maintain and debug as the application expanded. As the project expanded, logic was gradually moved into the ViewModel and repository classes to improve structure and reduce repeated code which is why GitHub was an important part of the development process because it allowed changes to be tracked gradually. 
 
 Example commits included:
-
 ```
 Started setting up ROOM database for quiz history extension
 Connected ROOM database to QuizViewModel
@@ -59,7 +58,7 @@ Improved HistoryScreen UI and added clickable history navigation
 Updated colour code in TopicScreen
 ```
 
-The commit history showed how the application developed over time, beginning with quiz functionality and UI design before later expanding into ROOM persistence, navigation handling, answer review systems, and debugging improvements. Features were usually tested immediately after implementation to check that quiz progression, navigation flow, score calculation, and database behaviour were functioning correctly before moving onto additional functionality. This made debugging easier because issues could be identified earlier while systems were still relatively isolated. 
+The commit history showed how the application developed over time, beginning with quiz functionality and UI design before later expanding into ROOM persistence, navigation handling, answer review systems, and debugging improvements. Features were usually tested immediately after implementation to check that quiz progression, navigation flow, score calculation, and database behaviour were functioning correctly before moving onto additional functionality. This made debugging easier because bugs could be identified earlier while systems were still relatively isolated. 
 
 ---
 
@@ -92,7 +91,6 @@ kapt("androidx.room:room-compiler:2.8.0")
 ```
 
 StateFlow was used to manage quiz state reactively and automatically update composables whenever quiz data changed (Android Developers, 2025).
-
 The project also used a dedicated `QuizUiState` data class:
 
 ```kotlin 
@@ -108,9 +106,9 @@ data class QuizUiState(
 
 Using a single state object improved organisation by keeping quiz progression, score tracking, selected topics, and answered questions within one structured model. This made state updates easier to manage across different screens.
 
-One of the main learning experiences during development involved understanding Compose recomposition behaviour. Earlier implementations occasionally caused unnecessary recomposition because application logic was not organised clearly between composables and the ViewModel. In some cases, answer updates behaved unexpectedly when too much logic was handled directly inside screens. As development continued, quiz behaviour was moved into the ViewModel and managed through StateFlow. This improved consistency across screens and reduced unexpected UI behaviour during navigation and quiz progression. The project also improved understanding of lifecycle-aware state management. Because the ViewModel survives configuration changes independently from composables, quiz progress could remain intact during screen rotation without losing user progress.
+One of the main learning experiences during development was understanding compose recomposition behaviour. Earlier implementations occasionally caused unnecessary recomposition because application logic was not organised clearly between composables and the ViewModel. In some cases, answer updates behaved unexpectedly when too much logic was handled directly inside screens. As development continued, quiz behaviour was moved into the ViewModel and managed through StateFlow. This improved consistency across screens and reduced unexpected UI behaviour during navigation and quiz progression. The project also improved understanding of lifecycle-aware state management. Because the ViewModel survives configuration changes independently from composables, quiz progress could remain intact during screen rotation without losing user progress.
 
-Application performance became more important as additional screens and features were added. Unnecessary recomposition and repeated UI updates occasionally affected behaviour during development, particularly when working with larger lists. Using LazyColumn helped improve efficiency because only visible items are rendered on screen at a given time. Although the performance difference was not highly noticeable with smaller datasets, this introduced better scalability practices for handling larger collections of quiz history data.
+As the application expanded, larger lists such as quiz history records also needed to be handled more efficiently. LazyColumn was used throughout the application because it only renders visible items on screen instead of generating the entire list at once. This became more useful once quiz history and answer review features were added, since the amount of stored data could continue increasing over time.
 
 Database operations were also executed asynchronously using coroutines:
 
@@ -145,7 +143,7 @@ LazyColumn(
 )
 ```
 
-This improved scalability because additional topics could be added easily without redesigning the layout structure. LazyColumn also improved efficiency because only visible items are rendered on screen at a given time(Android Developers, 2025). Compose also made interface experimentation easier throughout development. Adjustments involving colours, typography, spacing, and layouts could be tested quickly while refining the interface.
+This improved scalability because additional topics could be added easily without redesigning the layout structure. LazyColumn also improved efficiency because only visible items are rendered on screen at a given time(Android Developers, 2025). Compose also made interface experimentation easier throughout development because adjustments like colours, typography, spacing, and layouts could be tested quickly while refining the interface.
 
 The application used a consistent visual style with rounded cards, themed buttons, custom fonts, and consistent spacing across screens. The Bebas Neue font was used for headings to give the interface a more distinctive quiz-style appearance:
 
@@ -174,17 +172,17 @@ One issue noticed later in development was colour management across different sc
 .background(Color(0xFFFFF7F1))
 ```
 
-Accessibility was one area that received limited attention during development. Features such as larger text support, screen reader compatibility, and colour contrast were not tested extensively across different devices and accessibility settings. The application also relies heavily on colour to display correct and incorrect answers, which may create usability issues for some users, for example, people with colour blindness who may struggle to distinguish between red and green answer cards.
+Accessibility was an area that received limited attention during development. Features such as larger text support, screen reader compatibility, and colour contrast were not tested extensively across different devices and accessibility settings. The application also relies heavily on colour to display correct and incorrect answers, which may create usability issues for some users, for example, people with colour blindness who may struggle to distinguish between red and green answer cards.
 
-Another challenge involved adapting to declarative UI development in Jetpack Compose. Earlier development experience relied more heavily on manually changing interface elements and controlling UI behaviour directly. Compose worked differently because the interface updates automatically based on application state changes. This was difficult initially, especially when debugging recomposition behaviour and unexpected UI updates, but became easier with continued development and experimentation. Overall, working with Compose improved understanding of how modern Android applications manage UI updates, state handling, and screen behaviour more efficiently.
+Another challenge involved adapting to declarative UI development in Jetpack Compose. Earlier development experience relied more heavily on manually changing interface elements and controlling UI behaviour directly. Compose worked differently because the interface updates automatically based on application state changes. This was difficult initially, especially when debugging recomposition behaviour and unexpected UI updates, but became easier with continued development and experimentation. In general, working with Compose improved understanding of how modern Android applications manage UI updates, state handling, and screen behaviour more efficiently.
 
 ---
 
 # Question Loading, Serialization, and Quiz Logic
 
-Quiz questions were stored externally as JSON files inside the application assets folder. Kotlin Serialization was used to convert JSON data into Kotlin objects(Kotlin, 2025).
+Quiz questions were stored externally as JSON files inside the application assets folder and Kotlin Serialization was used to convert JSON data into Kotlin objects(Kotlin, 2025).
 
-Each quiz topic linked to a different JSON file:
+Each quiz topic was linked to a different JSON file:
 
 ```kotlin 
 val topics = listOf(
@@ -244,7 +242,7 @@ val answerResult = AnswerResult(
 
 Several issues appeared during JSON loading and quiz logic implementation. Small formatting mistakes inside JSON files occasionally caused runtime errors when questions were loaded into the application. Debugging these problems improved understanding of how structured data is handled inside Android applications and highlighted the importance of validating external data before displaying it within the interface.
 
-Another important improvement involved separating quiz behaviour from UI rendering. Earlier implementations occasionally handled answer checking and progression directly inside composables, but this became harder to manage once answer review systems and quiz history persistence were introduced. Moving quiz logic into the ViewModel made the application easier to organise and reduced repeated behaviour across multiple screens.
+Another important improvement was separating quiz behaviour from UI rendering. Earlier implementations occasionally handled answer checking and progression directly inside composables, but this became harder to manage once answer review systems and quiz history persistence were introduced. Moving quiz logic into the ViewModel made the application easier to organise and reduced repeated behaviour across multiple screens.
 
 One limitation of the current implementation is that the application assumes quiz data is always formatted correctly. The JSON files are expected to load successfully and contain valid question and answer indexes during execution. Additional validation and exception handling would improve reliability by helping prevent crashes caused by missing or incorrectly formatted data. Collectively, implementing external question loading and quiz logic improved understanding of how Android applications manage structured data, state updates, and application behaviour more cleanly across multiple screens.
 
@@ -252,7 +250,7 @@ One limitation of the current implementation is that the application assumes qui
 
 # ROOM Database and Persistence
 
-One of the most technically challenging parts of the project involved implementing ROOM Database persistence. The database system was introduced to support quiz history storage and answer review functionality. ROOM was selected because it simplifies local database management within Android applications while providing an abstraction layer over SQLite (Abbas et al., 2025).
+One of the most technically challenging parts of the project was implementing ROOM Database persistence. The database system was introduced to support quiz history storage and answer review functionality. ROOM was selected because it simplifies local database management within Android applications while providing an abstraction layer over SQLite (Abbas et al., 2025).
 
 Two entities were created. 
 
@@ -288,6 +286,7 @@ data class QuizAnswerEntity(
 ```
 
 The `quizHistoryId` linked answers to the correct quiz attempt so that review screens could retrieve the correct information.
+
 DAO interfaces managed insert and retrieval operations:
 
 ```kotlin 
@@ -295,7 +294,7 @@ DAO interfaces managed insert and retrieval operations:
 fun getAnswersForQuiz(quizHistoryId: Int): Flow<List<QuizAnswerEntity>>
 ```
 The use of Flow allowed the interface to update automatically whenever database content changed.
-One of the most valuable features added to the application was the quiz history and answer review system. The application allowed users to revisit previous attempts, review saved answers, and identify which questions were answered correctly or incorrectly after completing a quiz. Each saved attempt also included the topic, score, and the date and time the quiz was completed. This made the application feel more complete and improved its usefulness as a revision and learning tool.
+A key features added to the application was the quiz history and answer review system. The application allowed users to revisit previous attempts, review saved answers, and identify which questions were answered correctly or incorrectly after completing a quiz. Each saved attempt also included the topic, score, and the date and time the quiz was completed. This made the application feel more complete and improved its usefulness as a revision and learning tool.
 
 The history screen displayed quiz attempts using a LazyColumn:
 
@@ -315,9 +314,9 @@ Implementing ROOM improved understanding of persistence systems, relational data
 
 Initially, understanding how entities, DAO interfaces, repositories, ViewModels, and coroutines worked together was difficult because several parts of the database system depended on each other. As development continued, it became easier to understand how data moved between the database, repository layer, ViewModel, and UI screens.
 
-Using a repository also helped separate database operations from the ViewModel, which made the application easier to organise once quiz history and answer review features were added. Although the database system worked correctly for the application, some limitations still remain. Answer information is currently stored as repeated text values instead of using a more structured relationship between questions and answers. This works for the current project, but a larger application would likely need a more advanced database structure to manage data more efficiently.
+Using a repository also helped separate database operations from the ViewModel, which made the application easier to organise once quiz history and answer review features were added. Although the database system worked correctly for the application, some limitations still remain as answer information is currently stored as repeated text values instead of using a more structured relationship between questions and answers. This works for the current project, but a larger application would likely need a more advanced database structure to manage data more efficiently.
 
-Another possible improvement would involve adding deletion functionality and more filtering options within the history system so users could manage saved quiz attempts more easily. Implementing ROOM Database provided practical experience with local data persistence, asynchronous operations using coroutines, and displaying stored data across multiple screens within the application.
+Another possible improvement would involve adding deletion functionality and more filtering options within the history system so users could manage saved quiz attempts more easily. Nonetheless, implementing ROOM Database provided practical experience with local data persistence, asynchronous operations using coroutines, and displaying stored data across multiple screens within the application.
 
 ---
 
@@ -341,7 +340,7 @@ NavHost(
 )
 ```
 
-Managing navigation and back stack behaviour became more difficult as additional screens were added to the application. Earlier navigation implementations occasionally allowed users to press the back button and return to completed quiz sessions, which caused inconsistent quiz behaviour because old quiz state was still stored in memory. In some cases, repeated navigation actions also created duplicated screens within the back stack, making navigation flow less predictable. These issues became more noticeable once the history and review screens were introduced because the application contained more navigation routes and state transitions between screens.
+Managing navigation and back stack behaviour was more difficult as additional screens were added to the application. The earlier navigation implementations allowed users to press the back button and return to completed quiz sessions, which caused inconsistent quiz behaviour because old quiz state was still stored in memory. In some cases, repeated navigation actions also created duplicated screens within the back stack, making navigation flow less predictable. These issues became more apparent once the history and review screens were introduced because the application contained more navigation routes and state transitions between screens.
 
 To resolve this, `popUpTo()` was used during quiz restart behaviour:
 
@@ -352,10 +351,9 @@ navController.navigate("topic") {
     }
 }
 ```
+This removed old quiz states from the back stack and prevented users from returning to completed quizzes after restarting the application flow.
 
-This removed old quiz states from the back stack and prevented invalid navigation behaviour.
-
-Navigation became more difficult to manage once additional review and history screens were introduced because quiz state needed to remain consistent while also preventing users from returning to invalid quiz sessions through the back stack. This improved understanding of how Navigation Compose manages screen state and navigation history across larger multi-screen applications.
+Route arguments were also used to load specific history records dynamically:
 
 ```kotlin 
 route = "historyDetail/{historyId}"
@@ -366,7 +364,7 @@ This allowed specific history records to be loaded dynamically when users select
 
 # Testing, Debugging, and Reflection
 
-Testing and debugging became a major part of development throughout the project lifecycle. Several technical issues appeared during implementation including:
+Testing and debugging were a major part of development throughout the project lifecycle. Several technical issues appeared during implementation including:
 
 * recomposition inconsistencies
 * navigation flow problems
@@ -376,13 +374,24 @@ Testing and debugging became a major part of development throughout the project 
 * JSON loading failures
 * UI alignment problems
 
-Logcat became one of the main debugging tools used throughout development because it helped identify errors that caused the application to crash or behave unexpectedly. Error messages and stack traces were especially useful when problems occurred during JSON loading, navigation handling, and ROOM database operations. One lesson learned during development was the importance of debugging features individually. Problems became much harder to identify when navigation, database logic, and UI behaviour were all being modified at the same time. Testing smaller sections individually made debugging more manageable throughout development.
+  
+Logcat was one of the most frequently used debugging tools throughout development because it helped identify the exact causes of crashes and unexpected application behaviour. Error messages and stack traces were really useful when problems appeared during JSON loading, navigation flow, and ROOM database operations. In several cases, Logcat helped identify which screen or function was responsible for an error, making it easier to isolate the issue and test possible fixes.
+
+Another major lesson learned during development was the importance of debugging features individually. When navigation logic, database behaviour, and UI updates were all being modified together, identifying the actual source of a problem became much more difficult therfore, breaking problems into smaller sections and testing features separately made debugging more manageable as the application became larger.
 
 Compose recomposition also created several confusing issues during earlier stages of the project. Some composables updated unexpectedly because state was not always managed consistently between screens and the ViewModel. After more experimentation with StateFlow and Compose state handling, these behaviours became easier to understand and control. Features were tested repeatedly  after implementation to check that navigation, quiz progression, database persistence, and answer review systems were functioning correctly across different screens.
 
 However, the lack of automated testing remains one of the main limitations of the project. Unit testing for score calculation, ViewModel behaviour, and navigation flow would improve reliability and long-term maintainability. UI testing would also improve confidence in screen behaviour and lifecycle handling.
 
-Earlier development stages focused mainly on implementing core functionality quickly. As more functionality was added, some parts of the application became harder to manage and later needed refactoring to improve organisation and reduce repeated logic. Despite these challenges, debugging was one of the most valuable learning experiences within the project because it improved understanding of Android behaviour and application structure beyond simply implementing visible features.
+
+# Conclusion
+
+The Android quiz application provided valuable practical experience across several areas of modern Android development such as Jetpack Compose, MVVM architecture, StateFlow, Navigation Compose, Kotlin Serialization, ROOM Database persistence, and reactive UI behaviour. One of the most important learning experiences involved understanding the importance of clean architecture and organised state management. Earlier implementations occasionally relied on tightly coupled UI and logic structures, but refactoring the application using MVVM principles improved maintainability and reduced complexity as additional functionality was introduced(Android Developers, 2025; Phillips, Stewart and Hardy, 2024).
+
+The project also demonstrated the importance of iterative development, debugging, and continuous testing. The most useful learning experiences came from solving implementation issues involving recomposition, navigation flow, and database persistence. Jetpack Compose was a crucial part of the project because it introduced declarative UI development and reactive rendering concepts that differed significantly from traditional Android XML layouts. ROOM Database implementation also improved understanding of persistence systems and asynchronous application behaviour(Android Developers, 2025).
+
+Although the application successfully met the coursework requirements and included several extension features, there are still areas that could be improved further. These include accessibility support, automated testing, more consistent theme management, and a stronger database structure for handling relationships between questions and answers. Overall, the project significantly improved practical understanding of Android development while also providing experience with mobile architecture, reactive programming principles, debugging workflows, persistence systems, and multi-screen application design.
+
 
 ---
 # AI Usage
@@ -394,13 +403,6 @@ Earlier development stages focused mainly on implementing core functionality qui
 | Reflective Report Support  | Used to help refine technical explanations, improve clarity, and structure reflective writing more effectively.                                                         | Helped improve readability and organisation of the final report.                                       |
 | Independent Development    | All implementation, debugging, testing, architectural decisions, and final submitted work were reviewed, modified, and understood independently throughout the project. | Ensured the final application and report reflected independent understanding of the technologies used. |
 
-# Conclusion
-
-The Android quiz application provided valuable practical experience across several areas of modern Android development including Jetpack Compose, MVVM architecture, StateFlow, Navigation Compose, Kotlin Serialization, ROOM Database persistence, and reactive UI behaviour. One of the most important learning experiences involved understanding the importance of clean architecture and organised state management. Earlier implementations occasionally relied on tightly coupled UI and logic structures, but refactoring the application using MVVM principles improved maintainability and reduced complexity as additional functionality was introduced(Android Developers, 2025; Phillips, Stewart and Hardy, 2024).
-
-The project also demonstrated the importance of iterative development, debugging, and continuous testing. Many of the most useful learning experiences came from solving implementation issues involving recomposition, navigation flow, and database persistence. Jetpack Compose was a crucial part of the project because it introduced declarative UI development and reactive rendering concepts that differed significantly from traditional Android XML layouts. ROOM Database implementation also improved understanding of persistence systems and asynchronous application behaviour(Android Developers, 2025).
-
-Although the application successfully met the coursework requirements and included several extension features, there are still areas that could be improved further. These include accessibility support, automated testing, more consistent theme management, and a stronger database structure for handling relationships between questions and answers. Overall, the project significantly improved practical understanding of Android development while also providing experience with mobile architecture, reactive programming principles, debugging workflows, persistence systems, and multi-screen application design.
 
 # REFERENCE LIST
 
@@ -425,5 +427,6 @@ Kotlin (2025) Coroutines Guide. Available at: https://kotlinlang.org/docs/corout
 Kotlin (2025) Kotlin Serialization Guide. Available at: https://kotlinlang.org/docs/serialization.html (Accessed: 13 May 2026).
 
 Phillips, B., Stewart, C. and Hardy, K. (2024) Android Programming: The Big Nerd Ranch Guide. 6th edn. Boston: Pearson.
+
 
 
